@@ -20,271 +20,265 @@ import {
   ChevronRight,
   ArrowLeft,
   Crown,
-  Smartphone,
   Mail,
-  CreditCard,
-  Sparkles,
   Volume2,
-  Users
+  VolumeX,
+  Users,
+  Search,
+  ShieldAlert,
+  Sparkles,
+  Zap
 } from 'lucide-react';
 
-// --- CUSTOM REALISTIC GAME COVER ARTWORKS (SVG POSTERS) ---
-function GamePosterArt({ id }) {
-  switch (id) {
-    case 'aviator':
-      return (
-        <svg viewBox="0 0 320 200" className="h-full w-full object-cover">
-          <defs>
-            <radialGradient id="avGlow" cx="70%" cy="30%" r="70%">
-              <stop offset="0%" stopColor="#FF2E4C" stopOpacity="0.65" />
-              <stop offset="55%" stopColor="#4A0716" stopOpacity="0.9" />
-              <stop offset="100%" stopColor="#090C14" stopOpacity="1" />
-            </radialGradient>
-            <linearGradient id="avCurve" x1="0%" y1="100%" x2="100%" y2="0%">
-              <stop offset="0%" stopColor="#FF2E4C" stopOpacity="0.05" />
-              <stop offset="100%" stopColor="#FF2E4C" stopOpacity="0.55" />
-            </linearGradient>
-          </defs>
-          <rect width="320" height="200" fill="url(#avGlow)" />
-          <g stroke="#ffffff" strokeOpacity="0.06" strokeWidth="1">
-            <line x1="0" y1="40" x2="320" y2="40" />
-            <line x1="0" y1="80" x2="320" y2="80" />
-            <line x1="0" y1="120" x2="320" y2="120" />
-            <line x1="0" y1="160" x2="320" y2="160" />
-            <line x1="64" y1="0" x2="64" y2="200" />
-            <line x1="128" y1="0" x2="128" y2="200" />
-            <line x1="192" y1="0" x2="192" y2="200" />
-            <line x1="256" y1="0" x2="256" y2="200" />
-          </g>
-          <path d="M 15 180 Q 150 165 255 52 L 255 180 Z" fill="url(#avCurve)" />
-          <path d="M 15 180 Q 150 165 255 52" fill="none" stroke="#FF2E4C" strokeWidth="5" strokeLinecap="round" />
-          {/* Stylized Red Jet Plane */}
-          <g transform="translate(215, 22) rotate(-18)">
-            <path d="M10 34 L58 22 L76 28 L55 37 L42 52 L34 50 L41 38 L18 41 L10 47 L6 45 L11 38 L4 33 Z" fill="#FF2E4C" stroke="#FFD1D8" strokeWidth="1.5" />
-            <ellipse cx="75" cy="28" rx="3" ry="9" fill="#FFFFFF" fillOpacity="0.8" />
-          </g>
-          <text x="22" y="64" fill="#FFFFFF" fontSize="28" fontWeight="900" fontFamily="sans-serif" opacity="0.92">
-            24.85x
-          </text>
-        </svg>
-      );
-
-    case 'icefishing':
-      return (
-        <svg viewBox="0 0 320 200" className="h-full w-full object-cover">
-          <defs>
-            <linearGradient id="seaBg" x1="0%" y1="0%" x2="0%" y2="100%">
-              <stop offset="0%" stopColor="#084C75" />
-              <stop offset="55%" stopColor="#052742" />
-              <stop offset="100%" stopColor="#04111F" />
-            </linearGradient>
-          </defs>
-          <rect width="320" height="200" fill="url(#seaBg)" />
-          {/* Light Rays */}
-          <polygon points="60,0 115,0 165,200 95,200" fill="#00E5FF" fillOpacity="0.08" />
-          <polygon points="185,0 245,0 290,200 220,200" fill="#00E5FF" fillOpacity="0.07" />
-          {/* Golden King Fish */}
-          <g transform="translate(145, 58)">
-            <ellipse cx="55" cy="32" rx="46" ry="24" fill="#FFB300" stroke="#FFF176" strokeWidth="2" />
-            <polygon points="96,32 124,12 118,32 124,52" fill="#FF6F00" />
-            <polygon points="42,9 62,-4 70,11" fill="#FF8F00" />
-            <circle cx="30" cy="26" r="5" fill="#09111E" />
-            <circle cx="28" cy="24" r="1.8" fill="#FFFFFF" />
-          </g>
-          {/* Arctic Blue Fish */}
-          <g transform="translate(38, 95)">
-            <ellipse cx="32" cy="18" rx="28" ry="14" fill="#00E5FF" />
-            <polygon points="56,18 74,6 70,18 74,30" fill="#0091EA" />
-            <circle cx="18" cy="15" r="3" fill="#04111F" />
-          </g>
-          {/* Bubbles */}
-          <circle cx="115" cy="45" r="5" fill="none" stroke="#80D8FF" strokeWidth="1.5" />
-          <circle cx="128" cy="30" r="3.5" fill="none" stroke="#80D8FF" strokeWidth="1.5" />
-          <circle cx="255" cy="120" r="6" fill="none" stroke="#80D8FF" strokeWidth="1.5" />
-        </svg>
-      );
-
-    case 'mines':
-      return (
-        <svg viewBox="0 0 320 200" className="h-full w-full object-cover">
-          <defs>
-            <radialGradient id="mineBg" cx="50%" cy="45%" r="65%">
-              <stop offset="0%" stopColor="#0D4F36" />
-              <stop offset="100%" stopColor="#071118" />
-            </radialGradient>
-          </defs>
-          <rect width="320" height="200" fill="url(#mineBg)" />
-          {/* 3D Tiles */}
-          <rect x="42" y="34" width="68" height="68" rx="14" fill="#102924" stroke="#00E676" strokeWidth="2" />
-          <rect x="126" y="34" width="68" height="68" rx="14" fill="#142333" stroke="#2D4259" strokeWidth="1.5" />
-          <rect x="210" y="34" width="68" height="68" rx="14" fill="#102924" stroke="#00E676" strokeWidth="2" />
-          {/* Glowing Emerald Diamonds */}
-          <polygon points="76,48 94,64 76,88 58,64" fill="#00E676" stroke="#B9F6CA" strokeWidth="1.5" />
-          <polygon points="244,48 262,64 244,88 226,64" fill="#00E676" stroke="#B9F6CA" strokeWidth="1.5" />
-          {/* Bomb Icon in Center */}
-          <circle cx="160" cy="70" r="16" fill="#FF2E4C" />
-          <path d="M168 56 Q176 46 184 50" fill="none" stroke="#FFD54F" strokeWidth="3" strokeLinecap="round" />
-        </svg>
-      );
-
-    case 'dice':
-      return (
-        <svg viewBox="0 0 320 200" className="h-full w-full object-cover">
-          <defs>
-            <radialGradient id="diceBg" cx="50%" cy="40%" r="65%">
-              <stop offset="0%" stopColor="#593E0A" />
-              <stop offset="100%" stopColor="#090C14" />
-            </radialGradient>
-          </defs>
-          <rect width="320" height="200" fill="url(#diceBg)" />
-          {/* Gold 3D Dice 1 */}
-          <g transform="translate(88, 42) rotate(-12)">
-            <rect width="66" height="66" rx="14" fill="#D4AF37" stroke="#FFF59D" strokeWidth="2" />
-            <circle cx="20" cy="20" r="5.5" fill="#141005" />
-            <circle cx="46" cy="20" r="5.5" fill="#141005" />
-            <circle cx="33" cy="33" r="5.5" fill="#141005" />
-            <circle cx="20" cy="46" r="5.5" fill="#141005" />
-            <circle cx="46" cy="46" r="5.5" fill="#141005" />
-          </g>
-          {/* Crimson 3D Dice 2 */}
-          <g transform="translate(168, 48) rotate(14)">
-            <rect width="64" height="64" rx="14" fill="#E11D48" stroke="#FDA4AF" strokeWidth="2" />
-            <circle cx="21" cy="21" r="5.5" fill="#FFFFFF" />
-            <circle cx="43" cy="43" r="5.5" fill="#FFFFFF" />
-          </g>
-        </svg>
-      );
-
-    case 'teenpatti':
-      return (
-        <svg viewBox="0 0 320 200" className="h-full w-full object-cover">
-          <defs>
-            <radialGradient id="tpBg" cx="50%" cy="40%" r="65%">
-              <stop offset="0%" stopColor="#4A148C" />
-              <stop offset="100%" stopColor="#0A0914" />
-            </radialGradient>
-          </defs>
-          <rect width="320" height="200" fill="url(#tpBg)" />
-          {/* Three Playing Cards Fan */}
-          <g transform="translate(95, 42) rotate(-15)">
-            <rect width="54" height="78" rx="8" fill="#FFFFFF" />
-            <text x="10" y="24" fill="#E11D48" fontSize="18" fontWeight="900">A♥</text>
-          </g>
-          <g transform="translate(133, 34)">
-            <rect width="54" height="78" rx="8" fill="#FFFFFF" stroke="#D4AF37" strokeWidth="2" />
-            <text x="10" y="24" fill="#111827" fontSize="18" fontWeight="900">A♠</text>
-          </g>
-          <g transform="translate(172, 42) rotate(15)">
-            <rect width="54" height="78" rx="8" fill="#FFFFFF" />
-            <text x="10" y="24" fill="#E11D48" fontSize="18" fontWeight="900">A♦</text>
-          </g>
-        </svg>
-      );
-
-    default:
-      return (
-        <svg viewBox="0 0 320 200" className="h-full w-full object-cover">
-          <defs>
-            <radialGradient id="roulBg" cx="50%" cy="45%" r="65%">
-              <stop offset="0%" stopColor="#6D28D9" />
-              <stop offset="55%" stopColor="#311042" />
-              <stop offset="100%" stopColor="#090C14" />
-            </radialGradient>
-          </defs>
-          <rect width="320" height="200" fill="url(#roulBg)" />
-          <circle cx="160" cy="78" r="48" fill="#18121E" stroke="#D4AF37" strokeWidth="6" />
-          <circle cx="160" cy="78" r="32" fill="none" stroke="#FF2E4C" strokeWidth="8" strokeDasharray="10 10" />
-          <circle cx="160" cy="78" r="12" fill="#D4AF37" />
-        </svg>
-      );
+// --- TACTILE WEB AUDIO SOUND ENGINE ---
+class WinzoraSoundEngine {
+  constructor() {
+    this.ctx = null;
+    this.muted = false;
+  }
+  init() {
+    if (!this.ctx && typeof window !== 'undefined') {
+      const AudioCtx = window.AudioContext || window.webkitAudioContext;
+      if (AudioCtx) this.ctx = new AudioCtx();
+    }
+    if (this.ctx && this.ctx.state === 'suspended') this.ctx.resume();
+  }
+  playTap() {
+    if (this.muted) return;
+    try {
+      this.init();
+      if (!this.ctx) return;
+      const osc = this.ctx.createOscillator();
+      const gain = this.ctx.createGain();
+      osc.type = 'triangle';
+      osc.frequency.setValueAtTime(720, this.ctx.currentTime);
+      osc.frequency.exponentialRampToValueAtTime(240, this.ctx.currentTime + 0.04);
+      gain.gain.setValueAtTime(0.12, this.ctx.currentTime);
+      gain.gain.exponentialRampToValueAtTime(0.001, this.ctx.currentTime + 0.04);
+      osc.connect(gain);
+      gain.connect(this.ctx.destination);
+      osc.start();
+      osc.stop(this.ctx.currentTime + 0.045);
+    } catch (_) {}
+  }
+  playBet() {
+    if (this.muted) return;
+    try {
+      this.init();
+      if (!this.ctx) return;
+      const osc = this.ctx.createOscillator();
+      const gain = this.ctx.createGain();
+      osc.type = 'sine';
+      osc.frequency.setValueAtTime(460, this.ctx.currentTime);
+      osc.frequency.exponentialRampToValueAtTime(920, this.ctx.currentTime + 0.09);
+      gain.gain.setValueAtTime(0.14, this.ctx.currentTime);
+      gain.gain.exponentialRampToValueAtTime(0.001, this.ctx.currentTime + 0.09);
+      osc.connect(gain);
+      gain.connect(this.ctx.destination);
+      osc.start();
+      osc.stop(this.ctx.currentTime + 0.1);
+    } catch (_) {}
+  }
+  playWin() {
+    if (this.muted) return;
+    try {
+      this.init();
+      if (!this.ctx) return;
+      [523.25, 659.25, 783.99, 1046.5].forEach((freq, idx) => {
+        const osc = this.ctx.createOscillator();
+        const gain = this.ctx.createGain();
+        osc.type = 'triangle';
+        const t = this.ctx.currentTime + idx * 0.055;
+        osc.frequency.setValueAtTime(freq, t);
+        gain.gain.setValueAtTime(0.15, t);
+        gain.gain.exponentialRampToValueAtTime(0.001, t + 0.22);
+        osc.connect(gain);
+        gain.connect(this.ctx.destination);
+        osc.start(t);
+        osc.stop(t + 0.24);
+      });
+    } catch (_) {}
+  }
+  playCrash() {
+    if (this.muted) return;
+    try {
+      this.init();
+      if (!this.ctx) return;
+      const osc = this.ctx.createOscillator();
+      const gain = this.ctx.createGain();
+      osc.type = 'sawtooth';
+      osc.frequency.setValueAtTime(185, this.ctx.currentTime);
+      osc.frequency.exponentialRampToValueAtTime(52, this.ctx.currentTime + 0.25);
+      gain.gain.setValueAtTime(0.15, this.ctx.currentTime);
+      gain.gain.exponentialRampToValueAtTime(0.001, this.ctx.currentTime + 0.26);
+      osc.connect(gain);
+      gain.connect(this.ctx.destination);
+      osc.start();
+      osc.stop(this.ctx.currentTime + 0.27);
+    } catch (_) {}
   }
 }
+const sfx = new WinzoraSoundEngine();
 
-const GAMES = [
-  {
-    id: 'aviator',
-    title: 'Aviator',
-    provider: 'SPRIBE • OFFICIAL CRASH',
-    category: 'Crash',
-    badge: 'LIVE 100x+',
-    badgeColor: 'bg-[#FF2E4C] text-white',
-    players: '6,840',
-    playable: true
-  },
-  {
-    id: 'icefishing',
-    title: 'Ice Fishing Live',
-    provider: 'WINZORA • ARCADE',
-    category: 'Fishing',
-    badge: 'HOT',
-    badgeColor: 'bg-[#00E5FF] text-black',
-    players: '4,320',
-    playable: true
-  },
-  {
-    id: 'mines',
-    title: 'Diamond Mines',
-    provider: 'WINZORA • ORIGINALS',
-    category: 'Crash',
-    badge: '24x MAX',
-    badgeColor: 'bg-[#00E676] text-black',
-    players: '3,950',
-    playable: true
-  },
-  {
-    id: 'dice',
-    title: 'Lucky 7 Dice',
-    provider: 'WINZORA • INSTANT',
-    category: 'Casino',
-    badge: '2x INSTANT',
-    badgeColor: 'bg-[#D4AF37] text-black',
-    players: '2,890',
-    playable: true
-  },
-  {
-    id: 'teenpatti',
-    title: 'Royal Teen Patti',
-    provider: 'EVOLUTION • LIVE TABLE',
-    category: 'Live Dealer',
-    badge: 'LIVE HD',
-    badgeColor: 'bg-purple-500 text-white',
-    players: '6,110',
-    playable: false
-  },
-  {
-    id: 'roulette',
-    title: 'Lightning Roulette',
-    provider: 'EVOLUTION • LIVE TABLE',
-    category: 'Live Dealer',
-    badge: '500x',
-    badgeColor: 'bg-amber-500 text-black',
-    players: '4,790',
-    playable: false
-  }
+// --- 36+ CROREBET-STYLE GAME CATALOG ACROSS PROVIDERS & ENGINES ---
+const GAME_CATALOG = [
+  // CRASH & FLIGHT ENGINES
+  { id: 'aviator', title: 'Aviator', provider: 'Spribe', engine: 'aviator', badge: 'TOP #1', color: 'from-[#5B0A1B] to-[#0B0F18]', accent: '#FF2E4C', players: '9,420' },
+  { id: 'jetx', title: 'JetX Rocket', provider: 'Spribe', engine: 'aviator', badge: '100x', color: 'from-[#1E1B4B] to-[#0B0F18]', accent: '#818CF8', players: '5,110' },
+  { id: 'spaceman', title: 'Spaceman Live', provider: 'Pragmatic', engine: 'aviator', badge: 'LIVE', color: 'from-[#3B0764] to-[#0B0F18]', accent: '#C084FC', players: '4,890' },
+  { id: 'crashx', title: 'Crash X Pro', provider: 'Winzora', engine: 'aviator', badge: 'FAST', color: 'from-[#4C0519] to-[#0B0F18]', accent: '#FB7185', players: '3,640' },
+  { id: 'zeppelin', title: 'Zeppelin Gold', provider: 'Spribe', engine: 'aviator', badge: 'HOT', color: 'from-[#451A03] to-[#0B0F18]', accent: '#FBBF24', players: '2,980' },
+  { id: 'cricketx', title: 'Cricket X Sixer', provider: 'Jili', engine: 'aviator', badge: 'IPL', color: 'from-[#064E3B] to-[#0B0F18]', accent: '#34D399', players: '6,120' },
+
+  // WHEEL & ROULETTE ENGINES
+  { id: 'crazytime', title: 'Crazy Time Wheel', provider: 'Evolution', engine: 'wheel', badge: '25x BONUS', color: 'from-[#581C87] to-[#0B0F18]', accent: '#E879F9', players: '8,750' },
+  { id: 'roulette', title: 'Lightning Roulette', provider: 'Evolution', engine: 'wheel', badge: 'LIVE HD', color: 'from-[#78350F] to-[#0B0F18]', accent: '#F59E0B', players: '7,210' },
+  { id: 'funkytime', title: 'Funky Time Spin', provider: 'Evolution', engine: 'wheel', badge: 'POPULAR', color: 'from-[#831843] to-[#0B0F18]', accent: '#F472B6', players: '4,430' },
+  { id: 'megawheel', title: 'Mega Wheel 500', provider: 'Pragmatic', engine: 'wheel', badge: 'VIP', color: 'from-[#1E3A8A] to-[#0B0F18]', accent: '#60A5FA', players: '3,890' },
+  { id: 'dreamcatcher', title: 'Dream Catcher', provider: 'Evolution', engine: 'wheel', badge: '24/7', color: 'from-[#312E81] to-[#0B0F18]', accent: '#A5B4FC', players: '3,120' },
+  { id: 'moneydrop', title: 'Money Drop Live', provider: 'Playtech', engine: 'wheel', badge: 'NEW', color: 'from-[#065F46] to-[#0B0F18]', accent: '#6EE7B7', players: '2,760' },
+
+  // JILI FISHING ARCADE ENGINES
+  { id: 'icefishing', title: 'Ice Fishing Live', provider: 'Jili', engine: 'fishing', badge: 'HOT', color: 'from-[#075985] to-[#0B0F18]', accent: '#38BDF8', players: '6,340' },
+  { id: 'megafishing', title: 'Mega Fishing', provider: 'Jili', engine: 'fishing', badge: '10x BOSS', color: 'from-[#0E7490] to-[#0B0F18]', accent: '#22D3EE', players: '5,870' },
+  { id: 'bombingfish', title: 'Bombing Fishing', provider: 'Jili', engine: 'fishing', badge: 'ARCADE', color: 'from-[#1D4ED8] to-[#0B0F18]', accent: '#93C5FD', players: '4,510' },
+  { id: 'jackpotfish', title: 'Jackpot Fishing', provider: 'Jili', engine: 'fishing', badge: 'JACKPOT', color: 'from-[#0F766E] to-[#0B0F18]', accent: '#5EEAD4', players: '4,990' },
+  { id: 'royalfish', title: 'Royal Fishing 3D', provider: 'Jili', engine: 'fishing', badge: '3D', color: 'from-[#4338CA] to-[#0B0F18]', accent: '#A5B4FC', players: '3,420' },
+  { id: 'dragonfish', title: 'Dragon Fortune', provider: 'Jili', engine: 'fishing', badge: '8x SHARK', color: 'from-[#7F1D1D] to-[#0B0F18]', accent: '#FCA5A5', players: '3,810' },
+
+  // PLINKO & TOWER & MINES ORIGINALS
+  { id: 'plinko', title: 'Plinko X', provider: 'Winzora', engine: 'plinko', badge: '10x DROP', color: 'from-[#4C1D95] to-[#0B0F18]', accent: '#A78BFA', players: '5,620' },
+  { id: 'mines', title: 'Diamond Mines', provider: 'Winzora', engine: 'mines', badge: '24x MAX', color: 'from-[#064E3B] to-[#0B0F18]', accent: '#00E676', players: '5,290' },
+  { id: 'tower', title: 'Dragon Tower', provider: 'Winzora', engine: 'tower', badge: 'CLIMB', color: 'from-[#7F1D1D] to-[#0B0F18]', accent: '#F87171', players: '4,110' },
+  { id: 'jilimines', title: 'Mines Gold', provider: 'Jili', engine: 'mines', badge: 'INSTANT', color: 'from-[#713F12] to-[#0B0F18]', accent: '#FACC15', players: '4,670' },
+  { id: 'plinkorush', title: 'Plinko Rush', provider: 'Pragmatic', engine: 'plinko', badge: 'TURBO', color: 'from-[#701A75] to-[#0B0F18]', accent: '#F0ABFC', players: '3,310' },
+  { id: 'egypttower', title: 'Pharaoh Tower', provider: 'Winzora', engine: 'tower', badge: 'VIP', color: 'from-[#78350F] to-[#0B0F18]', accent: '#FBBF24', players: '2,890' },
+
+  // COLOR WINGO & DICE & CARDS
+  { id: 'wingo', title: 'Color WinGo 30s', provider: 'Winzora', engine: 'wingo', badge: '9x PARITY', color: 'from-[#065F46] to-[#0B0F18]', accent: '#10B981', players: '9,850' },
+  { id: 'trxwingo', title: 'TRX Hash 1Min', provider: 'Winzora', engine: 'wingo', badge: 'LIVE', color: 'from-[#881337] to-[#0B0F18]', accent: '#FB7185', players: '6,420' },
+  { id: 'dice', title: 'Lucky 7 Dice', provider: 'Winzora', engine: 'dice', badge: '2x ROLL', color: 'from-[#78350F] to-[#0B0F18]', accent: '#D4AF37', players: '3,750' },
+  { id: 'sicbo', title: 'Super Sic Bo', provider: 'Evolution', engine: 'dice', badge: 'LIVE', color: 'from-[#7F1D1D] to-[#0B0F18]', accent: '#F87171', players: '4,120' },
+  { id: 'teenpatti', title: 'Teen Patti Hi-Lo', provider: 'Evolution', engine: 'hilo', badge: 'INDIAN', color: 'from-[#581C87] to-[#0B0F18]', accent: '#C084FC', players: '7,640' },
+  { id: 'andarbahar', title: 'Andar Bahar Pro', provider: 'Evolution', engine: 'hilo', badge: 'LIVE TABLE', color: 'from-[#1E3A8A] to-[#0B0F18]', accent: '#60A5FA', players: '8,190' },
+  { id: 'dragontiger', title: 'Dragon Tiger', provider: 'Evolution', engine: 'hilo', badge: 'FAST CARDS', color: 'from-[#991B1B] to-[#0B0F18]', accent: '#FCA5A5', players: '6,980' },
+  { id: 'baccarat', title: 'Speed Baccarat', provider: 'Pragmatic', engine: 'hilo', badge: 'VIP', color: 'from-[#115E59] to-[#0B0F18]', accent: '#2DD4BF', players: '4,540' }
 ];
 
 const SPORTS_ODDS = [
-  { id: 's1', league: 'IPL 2026 • T20 LIVE', match: 'India vs Australia', status: 'LIVE • 18.2 Ov', t1: 'IND', o1: 1.72, t2: 'AUS', o2: 2.18 },
+  { id: 's1', league: 'IPL 2026 • T20 LIVE', match: 'India vs Australia', status: 'LIVE • 18.4 Ov', t1: 'IND', o1: 1.72, t2: 'AUS', o2: 2.18 },
   { id: 's2', league: 'T20 PREMIER', match: 'Mumbai Indians vs CSK', status: 'Today • 7:30 PM', t1: 'MI', o1: 1.88, t2: 'CSK', o2: 1.94 },
   { id: 's3', league: 'UEFA CHAMPIONS', match: 'Real Madrid vs Barcelona', status: 'Tonight • 12:30 AM', t1: 'RMA', o1: 2.05, t2: 'BAR', o2: 3.10 }
 ];
 
-// --- FULL-SCREEN REAL CANVAS AVIATOR GAME ---
-function AviatorFullScreen({ balance, setBalance, onRecordBet, onNeedDeposit, showToast }) {
+const LIVE_NAMES = ['Rahul***', 'Vikram***', 'Aarav***', 'Sneha***', 'Karan***', 'Rohit***', 'Ananya***', 'Dev***', 'Manish***', 'Pooja***'];
+
+// --- CUSTOM ARTWORK HEADER FOR EACH GAME CARD ---
+function GameCardArtwork({ engine, accent }) {
+  return (
+    <svg viewBox="0 0 280 140" className="h-full w-full object-cover opacity-90">
+      <circle cx="220" cy="30" r="75" fill={accent} fillOpacity="0.18" />
+      <circle cx="50" cy="120" r="60" fill={accent} fillOpacity="0.12" />
+      {engine === 'aviator' && (
+        <>
+          <path d="M 15 125 Q 135 112 225 28" fill="none" stroke={accent} strokeWidth="4" strokeLinecap="round" />
+          <g transform="translate(192, 10) rotate(-18)">
+            <path d="M8 26 L46 16 L60 22 L44 29 L33 40 L26 38 L32 29 L14 32 L8 36 L5 34 L9 29 L3 25 Z" fill={accent} />
+          </g>
+        </>
+      )}
+      {engine === 'wheel' && (
+        <g transform="translate(140, 72)">
+          <circle r="44" fill="#0B0F18" stroke={accent} strokeWidth="5" />
+          <circle r="28" fill="none" stroke="#FFFFFF" strokeOpacity="0.3" strokeWidth="8" strokeDasharray="8 8" />
+          <circle r="10" fill={accent} />
+        </g>
+      )}
+      {engine === 'fishing' && (
+        <g transform="translate(105, 45)">
+          <ellipse cx="42" cy="24" rx="36" ry="18" fill={accent} />
+          <polygon points="74,24 96,8 92,24 96,40" fill={accent} fillOpacity="0.8" />
+          <circle cx="24" cy="20" r="4" fill="#080C13" />
+        </g>
+      )}
+      {engine === 'plinko' && (
+        <g fill={accent}>
+          {[0, 1, 2, 3].map((r) =>
+            Array.from({ length: r + 3 }).map((_, c) => (
+              <circle key={`${r}-${c}`} cx={140 - (r + 2) * 12 + c * 24} cy={30 + r * 20} r="3" />
+            ))
+          )}
+        </g>
+      )}
+      {engine === 'mines' && (
+        <g transform="translate(105, 36)">
+          <rect width="70" height="70" rx="14" fill="#080C13" stroke={accent} strokeWidth="2.5" />
+          <polygon points="35,14 52,35 35,56 18,35" fill={accent} />
+        </g>
+      )}
+      {engine === 'tower' && (
+        <g transform="translate(95, 28)">
+          <rect x="0" y="0" width="90" height="22" rx="6" fill={accent} fillOpacity="0.3" stroke={accent} />
+          <rect x="0" y="30" width="90" height="22" rx="6" fill={accent} fillOpacity="0.6" stroke={accent} />
+          <rect x="0" y="60" width="90" height="22" rx="6" fill={accent} stroke={accent} />
+        </g>
+      )}
+      {engine === 'wingo' && (
+        <g>
+          <circle cx="95" cy="70" r="22" fill="#10B981" />
+          <circle cx="140" cy="70" r="22" fill="#8B5CF6" />
+          <circle cx="185" cy="70" r="22" fill="#EF4444" />
+        </g>
+      )}
+      {(engine === 'dice' || engine === 'hilo') && (
+        <g transform="translate(112, 42)">
+          <rect width="56" height="56" rx="12" fill={accent} />
+          <circle cx="18" cy="18" r="4.5" fill="#080C13" />
+          <circle cx="38" cy="38" r="4.5" fill="#080C13" />
+          <circle cx="28" cy="28" r="4.5" fill="#080C13" />
+        </g>
+      )}
+    </svg>
+  );
+}
+
+// --- 1. TWIN-BET + AUTO-CASHOUT AVIATOR STUDIO (SPRIBE CLONE) ---
+function AviatorTwinStudio({ gameTitle, balance, setBalance, onRecordBet, onNeedDeposit, showToast }) {
   const canvasRef = useRef(null);
-  const [stake, setStake] = useState('100');
   const [multiplier, setMultiplier] = useState(1.0);
   const [phase, setPhase] = useState('waiting');
   const [countdown, setCountdown] = useState(4);
-  const [hasBet, setHasBet] = useState(false);
-  const [cashedOutAt, setCashedOutAt] = useState(null);
-  const [historyPills, setHistoryPills] = useState([2.45, 1.18, 6.82, 1.94, 12.4, 1.52, 3.88]);
+  const [historyPills, setHistoryPills] = useState([2.45, 1.18, 6.82, 1.94, 14.2, 1.52, 3.88, 2.11]);
+
+  // Twin Bet Panels (Bet 1 & Bet 2)
+  const [bet1, setBet1] = useState({ stake: '100', active: false, autoOn: false, autoAt: '2.00' });
+  const [bet2, setBet2] = useState({ stake: '500', active: false, autoOn: true, autoAt: '1.50' });
+
+  // Live Simulated Player Feed
+  const [liveFeed, setLiveFeed] = useState([
+    { user: 'Rahul***', stake: 1000, mult: '2.40x', win: 2400 },
+    { user: 'Vikram***', stake: 500, mult: '1.85x', win: 925 },
+    { user: 'Aarav***', stake: 2500, mult: '3.10x', win: 7750 },
+    { user: 'Karan***', stake: 200, mult: '1.45x', win: 290 }
+  ]);
 
   const phaseRef = useRef(phase);
   const multRef = useRef(multiplier);
   phaseRef.current = phase;
   multRef.current = multiplier;
 
+  // Auto-Cashout Check on Multiplier Tick
+  useEffect(() => {
+    if (phase !== 'flying') return;
+    if (bet1.active && bet1.autoOn && multiplier >= Number(bet1.autoAt)) {
+      cashoutSlot(1, multiplier);
+    }
+    if (bet2.active && bet2.autoOn && multiplier >= Number(bet2.autoAt)) {
+      cashoutSlot(2, multiplier);
+    }
+  }, [multiplier, phase]);
+
+  // Game Loop
   useEffect(() => {
     let interval;
     if (phase === 'waiting') {
@@ -294,7 +288,6 @@ function AviatorFullScreen({ balance, setBalance, onRecordBet, onNeedDeposit, sh
           if (c <= 1) {
             clearInterval(interval);
             setMultiplier(1.0);
-            setCashedOutAt(null);
             setPhase('flying');
             return 0;
           }
@@ -303,19 +296,32 @@ function AviatorFullScreen({ balance, setBalance, onRecordBet, onNeedDeposit, sh
       }, 1000);
     } else if (phase === 'flying') {
       const targetCrash =
-        Math.random() < 0.25
-          ? Number((1.12 + Math.random() * 0.6).toFixed(2))
-          : Number((1.85 + Math.random() * 6.5).toFixed(2));
+        Math.random() < 0.24
+          ? Number((1.12 + Math.random() * 0.55).toFixed(2))
+          : Number((1.85 + Math.random() * 7.5).toFixed(2));
 
       interval = setInterval(() => {
         setMultiplier((prev) => {
-          const step = prev < 2 ? 0.03 : prev < 5 ? 0.07 : 0.14;
+          const step = prev < 2 ? 0.03 : prev < 5 ? 0.07 : 0.15;
           const next = Number((prev + step).toFixed(2));
+
+          // Random Live Player Cashout Entry
+          if (Math.random() < 0.22) {
+            const rndUser = LIVE_NAMES[Math.floor(Math.random() * LIVE_NAMES.length)];
+            const rndStake = [100, 200, 500, 1000, 2000][Math.floor(Math.random() * 5)];
+            setLiveFeed((f) => [
+              { user: rndUser, stake: rndStake, mult: `${next.toFixed(2)}x`, win: Math.round(rndStake * next) },
+              ...f.slice(0, 6)
+            ]);
+          }
+
           if (next >= targetCrash) {
             clearInterval(interval);
+            sfx.playCrash();
             setPhase('crashed');
             setHistoryPills((h) => [targetCrash, ...h.slice(0, 9)]);
-            setHasBet(false);
+            setBet1((b) => ({ ...b, active: false }));
+            setBet2((b) => ({ ...b, active: false }));
             return targetCrash;
           }
           return next;
@@ -328,6 +334,7 @@ function AviatorFullScreen({ balance, setBalance, onRecordBet, onNeedDeposit, sh
     return () => clearInterval(interval);
   }, [phase]);
 
+  // 60fps Canvas Flight Curve
   useEffect(() => {
     let animId;
     const render = () => {
@@ -336,45 +343,28 @@ function AviatorFullScreen({ balance, setBalance, onRecordBet, onNeedDeposit, sh
       const ctx = canvas.getContext('2d');
       const w = canvas.width;
       const h = canvas.height;
-
       ctx.clearRect(0, 0, w, h);
-
-      // Sunburst Radar Rays
-      ctx.save();
-      ctx.translate(0, h);
-      for (let i = 0; i < 12; i++) {
-        ctx.beginPath();
-        ctx.moveTo(0, 0);
-        const a1 = (-Math.PI / 2) * (i / 12);
-        const a2 = (-Math.PI / 2) * ((i + 0.5) / 12);
-        ctx.lineTo(Math.cos(a1) * w * 1.4, Math.sin(a1) * w * 1.4);
-        ctx.lineTo(Math.cos(a2) * w * 1.4, Math.sin(a2) * w * 1.4);
-        ctx.closePath();
-        ctx.fillStyle = 'rgba(255, 46, 76, 0.04)';
-        ctx.fill();
-      }
-      ctx.restore();
 
       if (phaseRef.current === 'flying' || phaseRef.current === 'crashed') {
         const progress = Math.min((multRef.current - 1) / 4.2, 1);
-        const endX = 40 + progress * (w - 95);
-        const endY = h - 32 - Math.pow(progress, 0.85) * (h - 75);
+        const endX = 36 + progress * (w - 90);
+        const endY = h - 28 - Math.pow(progress, 0.85) * (h - 70);
 
         const grad = ctx.createLinearGradient(0, endY, 0, h);
-        grad.addColorStop(0, 'rgba(255, 46, 76, 0.42)');
+        grad.addColorStop(0, 'rgba(255, 46, 76, 0.45)');
         grad.addColorStop(1, 'rgba(255, 46, 76, 0.0)');
 
         ctx.beginPath();
-        ctx.moveTo(24, h - 24);
-        ctx.quadraticCurveTo(endX * 0.55, h - 26, endX, endY);
-        ctx.lineTo(endX, h - 24);
+        ctx.moveTo(20, h - 20);
+        ctx.quadraticCurveTo(endX * 0.55, h - 22, endX, endY);
+        ctx.lineTo(endX, h - 20);
         ctx.closePath();
         ctx.fillStyle = grad;
         ctx.fill();
 
         ctx.beginPath();
-        ctx.moveTo(24, h - 24);
-        ctx.quadraticCurveTo(endX * 0.55, h - 26, endX, endY);
+        ctx.moveTo(20, h - 20);
+        ctx.quadraticCurveTo(endX * 0.55, h - 22, endX, endY);
         ctx.strokeStyle = '#FF2E4C';
         ctx.lineWidth = 4;
         ctx.stroke();
@@ -384,7 +374,6 @@ function AviatorFullScreen({ balance, setBalance, onRecordBet, onNeedDeposit, sh
           ctx.beginPath();
           ctx.arc(endX, endY, 8, 0, Math.PI * 2);
           ctx.fill();
-
           ctx.font = '24px sans-serif';
           ctx.fillText('✈️', endX - 12, endY - 10);
         }
@@ -395,39 +384,114 @@ function AviatorFullScreen({ balance, setBalance, onRecordBet, onNeedDeposit, sh
     return () => cancelAnimationFrame(animId);
   }, []);
 
-  const handlePlaceBet = () => {
-    const amt = Number(stake);
+  const placeSlotBet = (slotNum) => {
+    const slot = slotNum === 1 ? bet1 : bet2;
+    const setSlot = slotNum === 1 ? setBet1 : setBet2;
+    const amt = Number(slot.stake);
     if (!amt || amt <= 0) return;
     if (amt > balance) {
       showToast('Insufficient Balance! Pehle Deposit karein.');
       onNeedDeposit();
       return;
     }
+    sfx.playBet();
     setBalance((b) => b - amt);
-    setHasBet(true);
-    setCashedOutAt(null);
-    showToast(`Aviator Bet Placed: ₹${amt}`);
+    setSlot((s) => ({ ...s, active: true }));
+    showToast(`Bet ${slotNum} Placed: ₹${amt}`);
   };
 
-  const handleCashout = () => {
-    if (!hasBet || phase !== 'flying' || cashedOutAt) return;
-    const winAmt = Math.round(Number(stake) * multiplier);
+  const cashoutSlot = (slotNum, atMult = multiplier) => {
+    const slot = slotNum === 1 ? bet1 : bet2;
+    const setSlot = slotNum === 1 ? setBet1 : setBet2;
+    if (!slot.active || phase !== 'flying') return;
+    const winAmt = Math.round(Number(slot.stake) * atMult);
+    sfx.playWin();
     setBalance((b) => b + winAmt);
-    setCashedOutAt(multiplier);
-    setHasBet(false);
-    onRecordBet('Aviator Crash', Number(stake), `${multiplier}x`, winAmt, 'Won');
-    showToast(`Cashed Out @ ${multiplier}x! Won ₹${winAmt}`);
+    setSlot((s) => ({ ...s, active: false }));
+    onRecordBet(`${gameTitle} (Bet ${slotNum})`, Number(slot.stake), `${atMult.toFixed(2)}x`, winAmt, 'Won');
+    showToast(`Cashed Out Bet ${slotNum} @ ${atMult.toFixed(2)}x! Won ₹${winAmt}`);
   };
+
+  const renderBetBox = (slotNum, slot, setSlot) => (
+    <div className="rounded-2xl border border-white/10 bg-[#111826] p-3">
+      <div className="mb-2 flex items-center justify-between text-[11px]">
+        <span className="font-black text-gray-400">BET PANEL #{slotNum}</span>
+        <label className="flex cursor-pointer items-center gap-1.5 font-bold text-[#D4AF37]">
+          <input
+            type="checkbox"
+            checked={slot.autoOn}
+            onChange={(e) => setSlot({ ...slot, autoOn: e.target.checked })}
+            className="accent-[#00E676]"
+          />
+          Auto Cashout @
+          <input
+            type="number"
+            step="0.1"
+            value={slot.autoAt}
+            onChange={(e) => setSlot({ ...slot, autoAt: e.target.value })}
+            className="w-14 rounded bg-[#070B12] px-1.5 py-0.5 text-center font-black text-[#00E676]"
+          />
+          x
+        </label>
+      </div>
+
+      <div className="flex items-center gap-2">
+        <div className="w-28 space-y-1">
+          <input
+            type="number"
+            value={slot.stake}
+            disabled={slot.active}
+            onChange={(e) => setSlot({ ...slot, stake: e.target.value })}
+            className="w-full rounded-xl border border-white/15 bg-[#070B12] px-2.5 py-1.5 text-center text-sm font-black tabular-nums"
+          />
+          <div className="grid grid-cols-2 gap-1">
+            {['100', '500'].map((v) => (
+              <button
+                key={v}
+                disabled={slot.active}
+                onClick={() => {
+                  sfx.playTap();
+                  setSlot({ ...slot, stake: v });
+                }}
+                className="rounded bg-white/10 py-0.5 text-[10px] font-bold"
+              >
+                ₹{v}
+              </button>
+            ))}
+          </div>
+        </div>
+
+        {slot.active && phase === 'flying' ? (
+          <button
+            onClick={() => cashoutSlot(slotNum)}
+            className="flex-1 rounded-xl bg-gradient-to-r from-[#D4AF37] to-amber-500 py-3.5 text-sm font-black text-black shadow-lg"
+          >
+            CASHOUT ₹{Math.round(Number(slot.stake) * multiplier)}
+          </button>
+        ) : slot.active && phase === 'waiting' ? (
+          <button disabled className="flex-1 rounded-xl bg-amber-500/20 py-3.5 text-xs font-black text-[#D4AF37]">
+            WAITING FLIGHT...
+          </button>
+        ) : (
+          <button
+            onClick={() => placeSlotBet(slotNum)}
+            className="flex-1 rounded-xl bg-gradient-to-r from-[#00E676] to-emerald-500 py-3.5 text-sm font-black text-black shadow-lg"
+          >
+            BET ₹{slot.stake}
+          </button>
+        )}
+      </div>
+    </div>
+  );
 
   return (
-    <div className="mx-auto flex w-full max-w-3xl flex-1 flex-col justify-between gap-4 p-4">
-      {/* Live Multiplier Strip */}
-      <div className="flex items-center gap-2 overflow-x-auto pb-1 no-scrollbar">
-        <span className="shrink-0 text-[11px] font-bold text-gray-400">HISTORY:</span>
+    <div className="mx-auto flex w-full max-w-4xl flex-1 flex-col gap-3 p-3">
+      {/* Recent Multipliers */}
+      <div className="flex items-center gap-1.5 overflow-x-auto pb-1 no-scrollbar">
         {historyPills.map((val, i) => (
           <span
             key={i}
-            className={`shrink-0 rounded-full px-3 py-1 text-xs font-black ${
+            className={`shrink-0 rounded-full px-2.5 py-0.5 text-[11px] font-black tabular-nums ${
               val >= 2 ? 'border border-purple-500/40 bg-purple-500/20 text-purple-300' : 'bg-cyan-500/15 text-cyan-300'
             }`}
           >
@@ -436,107 +500,74 @@ function AviatorFullScreen({ balance, setBalance, onRecordBet, onNeedDeposit, sh
         ))}
       </div>
 
-      {/* Large Flight Arena */}
-      <div className="relative min-h-[290px] flex-1 overflow-hidden rounded-3xl border border-white/10 bg-[#070A11] shadow-2xl">
-        <canvas ref={canvasRef} width={680} height={320} className="h-full w-full" />
+      {/* Flight Canvas */}
+      <div className="relative h-56 w-full overflow-hidden rounded-3xl border border-white/10 bg-[#070A11] shadow-2xl sm:h-64">
+        <canvas ref={canvasRef} width={680} height={260} className="h-full w-full" />
         <div className="pointer-events-none absolute inset-0 flex flex-col items-center justify-center">
           {phase === 'waiting' && (
             <div className="text-center">
-              <p className="text-xs font-black uppercase tracking-[0.25em] text-[#D4AF37]">PREPARING TAKEOFF</p>
-              <p className="mt-1 text-6xl font-black text-white">{countdown}s</p>
+              <p className="text-[11px] font-black uppercase tracking-[0.25em] text-[#D4AF37]">PREPARING TAKEOFF</p>
+              <p className="text-5xl font-black tabular-nums text-white">{countdown}s</p>
             </div>
           )}
           {phase === 'flying' && (
-            <p className="text-6xl font-black tracking-tight text-white drop-shadow-[0_0_28px_rgba(255,46,76,0.85)] sm:text-7xl">
+            <p className="text-5xl font-black tabular-nums text-white drop-shadow-[0_0_24px_rgba(255,46,76,0.85)] sm:text-6xl">
               {multiplier.toFixed(2)}x
             </p>
           )}
           {phase === 'crashed' && (
             <div className="text-center">
-              <p className="text-sm font-black uppercase tracking-[0.2em] text-[#FF2E4C]">FLEW AWAY!</p>
-              <p className="text-6xl font-black text-[#FF2E4C]">{multiplier.toFixed(2)}x</p>
+              <p className="text-xs font-black uppercase tracking-widest text-[#FF2E4C]">FLEW AWAY!</p>
+              <p className="text-5xl font-black tabular-nums text-[#FF2E4C]">{multiplier.toFixed(2)}x</p>
             </div>
           )}
         </div>
       </div>
 
-      {/* Pro Betting Deck */}
-      <div className="rounded-3xl border border-white/10 bg-[#111826] p-4 shadow-xl">
-        <div className="mb-3 flex flex-wrap items-center gap-2">
-          <div className="flex items-center rounded-2xl border border-white/15 bg-[#080C13] px-3 py-2">
-            <span className="mr-1.5 text-xs font-bold text-gray-400">₹</span>
-            <input
-              type="number"
-              value={stake}
-              onChange={(e) => setStake(e.target.value)}
-              disabled={hasBet}
-              className="w-24 bg-transparent text-base font-black text-white focus:outline-none"
-            />
-          </div>
-          <div className="grid flex-1 grid-cols-4 gap-2">
-            {['100', '500', '1000', '5000'].map((preset) => (
-              <button
-                key={preset}
-                type="button"
-                disabled={hasBet}
-                onClick={() => setStake(preset)}
-                className="rounded-xl bg-white/10 py-2.5 text-xs font-black hover:bg-white/20"
-              >
-                ₹{preset}
-              </button>
-            ))}
-          </div>
-        </div>
+      {/* Twin Bet Controls */}
+      <div className="grid gap-2.5 md:grid-cols-2">
+        {renderBetBox(1, bet1, setBet1)}
+        {renderBetBox(2, bet2, setBet2)}
+      </div>
 
-        {hasBet && phase === 'flying' ? (
-          <button
-            onClick={handleCashout}
-            className="w-full rounded-2xl bg-gradient-to-r from-[#D4AF37] to-amber-500 py-4 text-base font-black text-black shadow-lg"
-          >
-            CASHOUT ₹{Math.round(Number(stake) * multiplier)} ({multiplier.toFixed(2)}x)
-          </button>
-        ) : hasBet && phase === 'waiting' ? (
-          <button disabled className="w-full rounded-2xl bg-amber-500/20 py-4 text-sm font-black text-[#D4AF37]">
-            BET LOCKED FOR NEXT FLIGHT (₹{stake})
-          </button>
-        ) : (
-          <button
-            onClick={handlePlaceBet}
-            className="w-full rounded-2xl bg-gradient-to-r from-[#00E676] to-emerald-500 py-4 text-base font-black text-black shadow-lg"
-          >
-            PLACE BET ₹{stake} {phase === 'flying' ? '(NEXT ROUND)' : ''}
-          </button>
-        )}
+      {/* Live Multiplayer Cashout Table */}
+      <div className="rounded-2xl border border-white/10 bg-[#0D1420] p-3">
+        <div className="mb-2 flex items-center justify-between text-[11px] font-black text-gray-400">
+          <span>LIVE PLAYERS CASHOUTS</span>
+          <span className="text-[#00E676]">● {liveFeed.length * 412} Active</span>
+        </div>
+        <div className="space-y-1.5 text-xs">
+          {liveFeed.map((item, idx) => (
+            <div key={idx} className="flex items-center justify-between rounded-xl bg-[#070B12] px-3 py-1.5">
+              <span className="font-bold text-gray-300">{item.user}</span>
+              <span className="text-gray-400">₹{item.stake}</span>
+              <span className="rounded bg-purple-500/20 px-2 py-0.5 text-[11px] font-black text-purple-300">{item.mult}</span>
+              <span className="font-black tabular-nums text-[#00E676]">+₹{item.win}</span>
+            </div>
+          ))}
+        </div>
       </div>
     </div>
   );
 }
 
-// --- FULL-SCREEN ICE FISHING LIVE GAME ---
-function IceFishingFullScreen({ balance, setBalance, onRecordBet, onNeedDeposit, showToast }) {
+// --- 2. SPINNING CRAZY TIME / ROULETTE WHEEL STUDIO ---
+function CrazyWheelStudio({ gameTitle, balance, setBalance, onRecordBet, onNeedDeposit, showToast }) {
   const [stake, setStake] = useState('100');
-  const [fishes, setFishes] = useState([
-    { id: 1, name: 'Arctic Trout', mult: 1.5, icon: '🐟', top: '20%', left: '16%' },
-    { id: 2, name: 'Golden Koi', mult: 3.0, icon: '🐠', top: '48%', left: '64%' },
-    { id: 3, name: 'King Shark', mult: 8.0, icon: '🦈', top: '70%', left: '26%' },
-    { id: 4, name: 'Royal Puffer', mult: 2.2, icon: '🐡', top: '32%', left: '74%' },
-    { id: 5, name: 'Deep Octopus', mult: 5.0, icon: '🐙', top: '65%', left: '68%' }
-  ]);
+  const [selectedSeg, setSelectedSeg] = useState('2x');
+  const [rotation, setRotation] = useState(0);
+  const [spinning, setSpinning] = useState(false);
 
-  useEffect(() => {
-    const t = setInterval(() => {
-      setFishes((prev) =>
-        prev.map((f) => ({
-          ...f,
-          top: `${14 + Math.floor(Math.random() * 68)}%`,
-          left: `${10 + Math.floor(Math.random() * 72)}%`
-        }))
-      );
-    }, 1500);
-    return () => clearInterval(t);
-  }, []);
+  const segments = [
+    { label: '1x', mult: 1.5, color: '#3B82F6' },
+    { label: '2x', mult: 2.0, color: '#10B981' },
+    { label: '5x', mult: 5.0, color: '#F59E0B' },
+    { label: '10x', mult: 10.0, color: '#EC4899' },
+    { label: 'CRAZY 25x', mult: 25.0, color: '#8B5CF6' }
+  ];
 
-  const catchFish = (fish) => {
+  const spinWheel = () => {
+    if (spinning) return;
     const amt = Number(stake);
     if (!amt || amt <= 0) return;
     if (amt > balance) {
@@ -544,28 +575,141 @@ function IceFishingFullScreen({ balance, setBalance, onRecordBet, onNeedDeposit,
       onNeedDeposit();
       return;
     }
+    sfx.playBet();
+    setBalance((b) => b - amt);
+    setSpinning(true);
+
+    const winIdx = Math.random() < 0.45 ? segments.findIndex((s) => s.label === selectedSeg) : Math.floor(Math.random() * segments.length);
+    const landed = segments[winIdx];
+    const nextRot = rotation + 1440 + winIdx * 72;
+    setRotation(nextRot);
+
+    setTimeout(() => {
+      setSpinning(false);
+      if (landed.label === selectedSeg) {
+        const win = Math.round(amt * landed.mult);
+        sfx.playWin();
+        setBalance((b) => b + win);
+        onRecordBet(`${gameTitle} (${selectedSeg})`, amt, `${landed.mult}x`, win, 'Won');
+        showToast(`🎡 Wheel Landed on ${landed.label}! Won ₹${win}`);
+      } else {
+        sfx.playCrash();
+        onRecordBet(`${gameTitle} (${selectedSeg})`, amt, '0x', 0, 'Lost');
+        showToast(`🎡 Wheel Landed on ${landed.label}. Try again!`);
+      }
+    }, 2800);
+  };
+
+  return (
+    <div className="mx-auto flex w-full max-w-2xl flex-1 flex-col justify-between gap-4 p-4 text-center">
+      <div className="relative flex flex-1 flex-col items-center justify-center rounded-3xl border border-purple-500/30 bg-[#0A0F1C] p-6 shadow-2xl">
+        {/* Top Pointer */}
+        <div className="z-10 -mb-3 text-2xl">🔻</div>
+        {/* Spinning Wheel */}
+        <div
+          style={{ transform: `rotate(${rotation}deg)`, transition: 'transform 2.8s cubic-bezier(0.15, 0.85, 0.25, 1)' }}
+          className="flex h-56 w-56 items-center justify-center rounded-full border-8 border-[#D4AF37] bg-[conic-gradient(#3B82F6_0deg_72deg,#10B981_72deg_144deg,#F59E0B_144deg_216deg,#EC4899_216deg_288deg,#8B5CF6_288deg_360deg)] shadow-[0_0_40px_rgba(212,175,55,0.4)]"
+        >
+          <div className="flex h-20 w-20 items-center justify-center rounded-full border-4 border-[#D4AF37] bg-[#0B0F18] text-xs font-black text-[#D4AF37]">
+            WINZORA
+          </div>
+        </div>
+      </div>
+
+      {/* Segment Selector */}
+      <div className="grid grid-cols-5 gap-1.5">
+        {segments.map((s) => (
+          <button
+            key={s.label}
+            onClick={() => {
+              sfx.playTap();
+              setSelectedSeg(s.label);
+            }}
+            style={{ borderColor: selectedSeg === s.label ? '#00E676' : 'rgba(255,255,255,0.1)' }}
+            className={`rounded-2xl border-2 py-3 text-xs font-black ${
+              selectedSeg === s.label ? 'bg-white/15 text-[#00E676]' : 'bg-[#111826] text-white'
+            }`}
+          >
+            {s.label}
+          </button>
+        ))}
+      </div>
+
+      <div className="flex gap-2 rounded-2xl border border-white/10 bg-[#111826] p-3.5">
+        <input
+          type="number"
+          value={stake}
+          onChange={(e) => setStake(e.target.value)}
+          className="w-28 rounded-xl border border-white/15 bg-[#080C13] px-3 py-2.5 text-sm font-black"
+        />
+        <button
+          onClick={spinWheel}
+          disabled={spinning}
+          className="flex-1 rounded-xl bg-gradient-to-r from-[#00E676] to-emerald-500 py-3 text-xs font-black text-black"
+        >
+          {spinning ? 'SPINNING WHEEL...' : `SPIN WHEEL ON ${selectedSeg} (₹${stake})`}
+        </button>
+      </div>
+    </div>
+  );
+}
+
+// --- 3. JILI CANNON FISHING STUDIO ---
+function CannonFishingStudio({ gameTitle, balance, setBalance, onRecordBet, onNeedDeposit, showToast }) {
+  const [stake, setStake] = useState('100');
+  const [fishes, setFishes] = useState([
+    { id: 1, name: 'Neon Clownfish', mult: 1.5, icon: '🐟', top: '20%', left: '16%' },
+    { id: 2, name: 'Golden Koi', mult: 3.0, icon: '🐠', top: '46%', left: '64%' },
+    { id: 3, name: 'Mega Boss Shark', mult: 10.0, icon: '🦈', top: '68%', left: '26%' },
+    { id: 4, name: 'Crystal Puffer', mult: 2.2, icon: '🐡', top: '30%', left: '74%' },
+    { id: 5, name: 'Kraken Octopus', mult: 5.0, icon: '🐙', top: '62%', left: '68%' }
+  ]);
+
+  useEffect(() => {
+    const t = setInterval(() => {
+      setFishes((prev) =>
+        prev.map((f) => ({
+          ...f,
+          top: `${14 + Math.floor(Math.random() * 64)}%`,
+          left: `${10 + Math.floor(Math.random() * 72)}%`
+        }))
+      );
+    }, 1500);
+    return () => clearInterval(t);
+  }, []);
+
+  const shootFish = (fish) => {
+    const amt = Number(stake);
+    if (!amt || amt <= 0) return;
+    if (amt > balance) {
+      showToast('Insufficient Balance! Pehle Deposit karein.');
+      onNeedDeposit();
+      return;
+    }
+    sfx.playBet();
     setBalance((b) => b - amt);
     if (Math.random() < 0.56) {
       const win = Math.round(amt * fish.mult);
+      sfx.playWin();
       setBalance((b) => b + win);
-      onRecordBet(`Ice Fishing (${fish.name})`, amt, `${fish.mult}x`, win, 'Won');
-      showToast(`Caught ${fish.name}! Won ₹${win} (${fish.mult}x)`);
+      onRecordBet(`${gameTitle} (${fish.name})`, amt, `${fish.mult}x`, win, 'Won');
+      showToast(`💥 Cannon Hit ${fish.name}! Won ₹${win} (${fish.mult}x)`);
     } else {
-      onRecordBet(`Ice Fishing (${fish.name})`, amt, `${fish.mult}x`, 0, 'Lost');
-      showToast(`${fish.name} escaped! Shoot again.`);
+      onRecordBet(`${gameTitle} (${fish.name})`, amt, `${fish.mult}x`, 0, 'Lost');
+      showToast(`${fish.name} dodged cannon! Fire again.`);
     }
   };
 
   return (
     <div className="mx-auto flex w-full max-w-3xl flex-1 flex-col justify-between gap-4 p-4">
       <div className="relative min-h-[320px] flex-1 overflow-hidden rounded-3xl border border-cyan-400/30 bg-gradient-to-b from-[#073E61] via-[#041E33] to-[#020B14] shadow-2xl">
-        <div className="absolute left-4 top-3 rounded-full bg-black/50 px-3 py-1 text-xs font-bold text-cyan-300">
-          🎯 Tap any swimming fish to fire net (Bet: ₹{stake})
+        <div className="absolute left-4 top-3 rounded-full bg-black/60 px-3 py-1 text-xs font-bold text-cyan-300">
+          🎯 Tap any fish to fire Cannon (Bet: ₹{stake})
         </div>
         {fishes.map((fish) => (
           <button
             key={fish.id}
-            onClick={() => catchFish(fish)}
+            onClick={() => shootFish(fish)}
             style={{ top: fish.top, left: fish.left }}
             className="absolute flex flex-col items-center transition-all duration-1000 hover:scale-125"
           >
@@ -575,14 +719,21 @@ function IceFishingFullScreen({ balance, setBalance, onRecordBet, onNeedDeposit,
             </span>
           </button>
         ))}
+        {/* Bottom Cannon Turret */}
+        <div className="pointer-events-none absolute bottom-2 left-1/2 -translate-x-1/2 rounded-t-2xl border border-[#D4AF37] bg-[#141D2E] px-5 py-1.5 text-xs font-black text-[#D4AF37]">
+          🚀 TURRET ₹{stake}
+        </div>
       </div>
 
       <div className="flex items-center gap-2 rounded-2xl border border-white/10 bg-[#111826] p-3.5">
-        <span className="text-xs font-black text-gray-400">NET STAKE:</span>
+        <span className="text-xs font-black text-gray-400">CANNON POWER:</span>
         {['50', '100', '500', '1000'].map((v) => (
           <button
             key={v}
-            onClick={() => setStake(v)}
+            onClick={() => {
+              sfx.playTap();
+              setStake(v);
+            }}
             className={`flex-1 rounded-xl py-2.5 text-xs font-black ${
               stake === v ? 'bg-cyan-400 text-black' : 'bg-white/10 text-white'
             }`}
@@ -595,9 +746,276 @@ function IceFishingFullScreen({ balance, setBalance, onRecordBet, onNeedDeposit,
   );
 }
 
+// --- 4. PLINKO, TOWER, WINGO, MINES, DICE & HILO COMPACT STUDIOS ---
+function GenericProStudio({ game, balance, setBalance, onRecordBet, onNeedDeposit, showToast }) {
+  const [stake, setStake] = useState('100');
+  const [mineGrid, setMineGrid] = useState([]);
+  const [bombIdx, setBombIdx] = useState(4);
+  const [towerFloor, setTowerFloor] = useState(0);
+  const [towerOn, setTowerOn] = useState(false);
+
+  const instantPlay = (label, mult, winChance = 0.52) => {
+    const amt = Number(stake);
+    if (!amt || amt <= 0) return;
+    if (amt > balance) {
+      showToast('Insufficient Balance! Pehle Deposit karein.');
+      onNeedDeposit();
+      return;
+    }
+    sfx.playBet();
+    setBalance((b) => b - amt);
+    if (Math.random() < winChance) {
+      const win = Math.round(amt * mult);
+      sfx.playWin();
+      setBalance((b) => b + win);
+      onRecordBet(`${game.title} (${label})`, amt, `${mult}x`, win, 'Won');
+      showToast(`🎉 ${label} Hit ${mult}x! Won ₹${win}`);
+    } else {
+      sfx.playCrash();
+      onRecordBet(`${game.title} (${label})`, amt, '0x', 0, 'Lost');
+      showToast(`${label} missed this round. Try again!`);
+    }
+  };
+
+  if (game.engine === 'mines') {
+    return (
+      <div className="mx-auto flex w-full max-w-xl flex-1 flex-col justify-center gap-4 p-4">
+        <div className="grid grid-cols-3 gap-3">
+          {[0, 1, 2, 3, 4, 5, 6, 7, 8].map((cell) => (
+            <button
+              key={cell}
+              onClick={() => {
+                const amt = Number(stake);
+                if (mineGrid.length === 0) {
+                  if (amt <= 0 || amt > balance) {
+                    showToast('Insufficient balance! Pehle Deposit karein.');
+                    onNeedDeposit();
+                    return;
+                  }
+                  sfx.playBet();
+                  setBalance((b) => b - amt);
+                }
+                if (mineGrid.includes(cell)) return;
+                if (cell === bombIdx) {
+                  sfx.playCrash();
+                  onRecordBet(game.title, amt, '0x', 0, 'Lost');
+                  setMineGrid([]);
+                  setBombIdx(Math.floor(Math.random() * 9));
+                  showToast('💥 Bomb Hit! Round Over.');
+                } else {
+                  sfx.playTap();
+                  setMineGrid((p) => [...p, cell]);
+                }
+              }}
+              className={`flex h-24 items-center justify-center rounded-2xl border text-3xl font-black transition ${
+                mineGrid.includes(cell) ? 'border-[#00E676] bg-[#00E676]/20 text-[#00E676]' : 'border-white/10 bg-[#131C2E]'
+              }`}
+            >
+              {mineGrid.includes(cell) ? '💎' : '?'}
+            </button>
+          ))}
+        </div>
+        <div className="flex gap-2 rounded-2xl border border-white/10 bg-[#111826] p-3">
+          <input
+            type="number"
+            value={stake}
+            onChange={(e) => setStake(e.target.value)}
+            className="w-28 rounded-xl border border-white/15 bg-[#080C13] px-3 py-2.5 text-sm font-black"
+          />
+          <button
+            onClick={() => {
+              if (mineGrid.length === 0) return;
+              const mult = Number((1 + mineGrid.length * 0.45).toFixed(2));
+              const win = Math.round(Number(stake) * mult);
+              sfx.playWin();
+              setBalance((b) => b + win);
+              onRecordBet(game.title, Number(stake), `${mult}x`, win, 'Won');
+              setMineGrid([]);
+              setBombIdx(Math.floor(Math.random() * 9));
+              showToast(`💎 Cashed out ₹${win}!`);
+            }}
+            className="flex-1 rounded-xl bg-[#00E676] py-3 text-xs font-black text-black"
+          >
+            CASHOUT WINNINGS
+          </button>
+        </div>
+      </div>
+    );
+  }
+
+  if (game.engine === 'tower') {
+    const mults = [1.5, 2.2, 3.5, 6.0, 12.0];
+    return (
+      <div className="mx-auto flex w-full max-w-xl flex-1 flex-col justify-center gap-4 p-4">
+        <div className="space-y-2 rounded-3xl border border-amber-500/30 bg-[#0F1522] p-4">
+          {[4, 3, 2, 1, 0].map((lvl) => (
+            <div key={lvl} className="grid grid-cols-3 gap-2">
+              {[0, 1, 2].map((door) => (
+                <button
+                  key={door}
+                  disabled={!towerOn || towerFloor !== lvl}
+                  onClick={() => {
+                    if (door === Math.floor(Math.random() * 3)) {
+                      sfx.playCrash();
+                      setTowerOn(false);
+                      onRecordBet(game.title, Number(stake), '0x', 0, 'Lost');
+                      showToast('🔥 Trap Door! Climb Failed.');
+                    } else {
+                      sfx.playWin();
+                      setTowerFloor((f) => f + 1);
+                    }
+                  }}
+                  className={`rounded-xl py-3 text-xs font-black ${
+                    towerFloor > lvl
+                      ? 'border border-[#00E676]/50 bg-[#00E676]/25 text-[#00E676]'
+                      : towerOn && towerFloor === lvl
+                      ? 'border border-amber-400 bg-amber-500/25 text-amber-300'
+                      : 'bg-[#172134] text-gray-500'
+                  }`}
+                >
+                  {towerFloor > lvl ? '👑 SAFE' : `${mults[lvl]}x`}
+                </button>
+              ))}
+            </div>
+          ))}
+        </div>
+        <div className="flex gap-2 rounded-2xl border border-white/10 bg-[#111826] p-3">
+          <input
+            type="number"
+            value={stake}
+            onChange={(e) => setStake(e.target.value)}
+            disabled={towerOn}
+            className="w-28 rounded-xl border border-white/15 bg-[#080C13] px-3 py-2.5 text-sm font-black"
+          />
+          {!towerOn ? (
+            <button
+              onClick={() => {
+                const amt = Number(stake);
+                if (amt <= 0 || amt > balance) {
+                  showToast('Insufficient Balance! Pehle Deposit karein.');
+                  onNeedDeposit();
+                  return;
+                }
+                sfx.playBet();
+                setBalance((b) => b - amt);
+                setTowerFloor(0);
+                setTowerOn(true);
+              }}
+              className="flex-1 rounded-xl bg-[#00E676] py-3 text-xs font-black text-black"
+            >
+              START TOWER CLIMB
+            </button>
+          ) : (
+            <button
+              onClick={() => {
+                if (towerFloor === 0) return;
+                const mult = mults[Math.min(towerFloor - 1, mults.length - 1)];
+                const win = Math.round(Number(stake) * mult);
+                sfx.playWin();
+                setBalance((b) => b + win);
+                setTowerOn(false);
+                onRecordBet(game.title, Number(stake), `${mult}x`, win, 'Won');
+                showToast(`👑 Tower Cashed Out ₹${win}!`);
+              }}
+              className="flex-1 rounded-xl bg-[#D4AF37] py-3 text-xs font-black text-black"
+            >
+              CASHOUT {towerFloor > 0 ? `₹${Math.round(Number(stake) * mults[Math.min(towerFloor - 1, 4)])}` : 'PICK DOOR'}
+            </button>
+          )}
+        </div>
+      </div>
+    );
+  }
+
+  // Plinko, WinGo, Dice & Cards Interactive Board
+  return (
+    <div className="mx-auto flex w-full max-w-xl flex-1 flex-col justify-center gap-4 p-4 text-center">
+      <div className="rounded-3xl border border-white/15 bg-[#0F1624] p-6 shadow-2xl">
+        <p className="text-xs font-black uppercase tracking-widest text-[#D4AF37]">{game.provider} • LIVE ENGINE</p>
+        <h2 className="mt-1 text-2xl font-black text-white">{game.title}</h2>
+        <p className="mt-1 text-xs text-gray-400">Select your outcome below for instant real-time settlement</p>
+
+        <div className="mt-5 grid grid-cols-3 gap-2.5">
+          {game.engine === 'wingo' && (
+            <>
+              <button onClick={() => instantPlay('GREEN', 2.0, 0.48)} className="rounded-2xl bg-emerald-500 py-4 text-xs font-black text-black">
+                GREEN (2x)
+              </button>
+              <button onClick={() => instantPlay('VIOLET', 4.5, 0.24)} className="rounded-2xl bg-purple-600 py-4 text-xs font-black text-white">
+                VIOLET (4.5x)
+              </button>
+              <button onClick={() => instantPlay('RED', 2.0, 0.48)} className="rounded-2xl bg-rose-500 py-4 text-xs font-black text-white">
+                RED (2x)
+              </button>
+            </>
+          )}
+          {game.engine === 'plinko' && (
+            <>
+              <button onClick={() => instantPlay('LOW RISK', 1.5, 0.65)} className="rounded-2xl bg-cyan-400 py-4 text-xs font-black text-black">
+                LOW (1.5x)
+              </button>
+              <button onClick={() => instantPlay('MEDIUM', 3.0, 0.35)} className="rounded-2xl bg-[#D4AF37] py-4 text-xs font-black text-black">
+                MED (3x)
+              </button>
+              <button onClick={() => instantPlay('HIGH RISK', 10.0, 0.14)} className="rounded-2xl bg-[#FF2E4C] py-4 text-xs font-black text-white">
+                HIGH (10x)
+              </button>
+            </>
+          )}
+          {(game.engine === 'dice' || game.engine === 'hilo') && (
+            <>
+              <button onClick={() => instantPlay('ANDAR / LOW', 1.95, 0.5)} className="rounded-2xl bg-[#D4AF37] py-4 text-xs font-black text-black">
+                ANDAR / LOW (1.95x)
+              </button>
+              <button onClick={() => instantPlay('TIE / 7', 8.0, 0.15)} className="rounded-2xl bg-purple-600 py-4 text-xs font-black text-white">
+                TIE / 7 (8x)
+              </button>
+              <button onClick={() => instantPlay('BAHAR / HIGH', 1.95, 0.5)} className="rounded-2xl bg-[#00E676] py-4 text-xs font-black text-black">
+                BAHAR / HIGH (1.95x)
+              </button>
+            </>
+          )}
+        </div>
+      </div>
+
+      <div className="flex items-center gap-2 rounded-2xl border border-white/10 bg-[#111826] p-3.5">
+        <span className="text-xs font-black text-gray-400">STAKE:</span>
+        {['100', '500', '1000', '5000'].map((v) => (
+          <button
+            key={v}
+            onClick={() => {
+              sfx.playTap();
+              setStake(v);
+            }}
+            className={`flex-1 rounded-xl py-2.5 text-xs font-black ${
+              stake === v ? 'bg-[#00E676] text-black' : 'bg-white/10 text-white'
+            }`}
+          >
+            ₹{v}
+          </button>
+        ))}
+      </div>
+    </div>
+  );
+}
+
 // --- MAIN WINZORA APPLICATION ---
 export default function App() {
-  const [user, setUser] = useState(null);
+  // Persistent LocalStorage State (So refresh does not wipe user data)
+  const [user, setUser] = useState(() => JSON.parse(localStorage.getItem('wz_user') || 'null'));
+  const [balance, setBalance] = useState(() => Number(localStorage.getItem('wz_balance') || '0'));
+  const [depositHistory, setDepositHistory] = useState(() => JSON.parse(localStorage.getItem('wz_deps') || '[]'));
+  const [withdrawHistory, setWithdrawHistory] = useState(() => JSON.parse(localStorage.getItem('wz_wdrs') || '[]'));
+  const [betHistory, setBetHistory] = useState(() => JSON.parse(localStorage.getItem('wz_bets') || '[]'));
+  const [kycVerified, setKycVerified] = useState(() => localStorage.getItem('wz_kyc') === 'true');
+
+  useEffect(() => localStorage.setItem('wz_user', JSON.stringify(user)), [user]);
+  useEffect(() => localStorage.setItem('wz_balance', String(balance)), [balance]);
+  useEffect(() => localStorage.setItem('wz_deps', JSON.stringify(depositHistory)), [depositHistory]);
+  useEffect(() => localStorage.setItem('wz_wdrs', JSON.stringify(withdrawHistory)), [withdrawHistory]);
+  useEffect(() => localStorage.setItem('wz_bets', JSON.stringify(betHistory)), [betHistory]);
+  useEffect(() => localStorage.setItem('wz_kyc', String(kycVerified)), [kycVerified]);
+
   const [authModalOpen, setAuthModalOpen] = useState(false);
   const [authTab, setAuthTab] = useState('register');
   const [formName, setFormName] = useState('');
@@ -605,23 +1023,17 @@ export default function App() {
   const [formEmail, setFormEmail] = useState('');
   const [formPass, setFormPass] = useState('');
   const [kycPan, setKycPan] = useState('');
-  const [kycVerified, setKycVerified] = useState(false);
 
-  const [balance, setBalance] = useState(0);
-
+  const [muted, setMuted] = useState(false);
   const [drawerOpen, setDrawerOpen] = useState(false);
   const [activeSection, setActiveSection] = useState('lobby');
   const [historyTab, setHistoryTab] = useState('deposits');
-  const [categoryFilter, setCategoryFilter] = useState('All');
+  const [providerFilter, setProviderFilter] = useState('All');
+  const [searchQuery, setSearchQuery] = useState('');
 
-  // Full-Page Active Game State
   const [activeGame, setActiveGame] = useState(null);
-  const [mineStake, setMineStake] = useState('100');
-  const [mineGrid, setMineGrid] = useState([]);
-  const [bombIdx, setBombIdx] = useState(3);
-  const [diceStake, setDiceStake] = useState('100');
 
-  // 2-Step Deposit Modal
+  // Deposit Modal
   const [depositOpen, setDepositOpen] = useState(false);
   const [depositStep, setDepositStep] = useState(1);
   const [payMethod, setPayMethod] = useState('PhonePe');
@@ -629,27 +1041,25 @@ export default function App() {
   const [utrInput, setUtrInput] = useState('');
   const [copiedUpi, setCopiedUpi] = useState(false);
 
-  // Bank Withdraw Modal
+  // Withdraw Modal
   const [withdrawOpen, setWithdrawOpen] = useState(false);
   const [bankHolder, setBankHolder] = useState('');
   const [bankAcc, setBankAcc] = useState('');
   const [bankIfsc, setBankIfsc] = useState('');
   const [withdrawAmt, setWithdrawAmt] = useState('');
 
-  const [depositHistory, setDepositHistory] = useState([]);
-  const [withdrawHistory, setWithdrawHistory] = useState([]);
-  const [betHistory, setBetHistory] = useState([]);
+  // Secret Admin Panel (PIN: 7860)
+  const [adminModalOpen, setAdminModalOpen] = useState(false);
+  const [adminPinInput, setAdminPinInput] = useState('');
+  const [adminUnlocked, setAdminUnlocked] = useState(false);
 
+  // Sports Slip & Support Chat
   const [betSlip, setBetSlip] = useState(null);
   const [sportsStake, setSportsStake] = useState('500');
-
   const [chatOpen, setChatOpen] = useState(false);
   const [chatInput, setChatInput] = useState('');
   const [chatMsgs, setChatMsgs] = useState([
-    {
-      sender: 'bot',
-      text: 'Hello! Welcome to WINZORA VIP Support. How can I assist you today?'
-    }
+    { sender: 'bot', text: 'Hello! Welcome to WINZORA VIP Support. How can I assist you today?' }
   ]);
 
   const [toast, setToast] = useState('');
@@ -660,9 +1070,21 @@ export default function App() {
     setTimeout(() => setToast(''), 3500);
   };
 
-  // Real Email + Mobile Validation Auth
+  const toggleSound = () => {
+    const next = !muted;
+    setMuted(next);
+    sfx.muted = next;
+    if (!next) sfx.playTap();
+  };
+
+  const totalWagered = betHistory.reduce((acc, b) => acc + b.stake, 0);
+  const totalWon = betHistory.reduce((acc, b) => acc + (b.status === 'Won' ? b.win : 0), 0);
+  const vipTier = totalWagered >= 50000 ? 'PLATINUM VIP' : totalWagered >= 10000 ? 'GOLD VIP' : totalWagered >= 2000 ? 'SILVER VIP' : 'BRONZE STARTER';
+  const vipProgress = Math.min(100, Math.round(((totalWagered % 10000) / 10000) * 100));
+
   const handleAuth = (e) => {
     e.preventDefault();
+    sfx.playTap();
     const cleanPhone = formPhone.replace(/\D/g, '');
     const cleanEmail = formEmail.trim();
 
@@ -671,7 +1093,7 @@ export default function App() {
       return;
     }
     if (!cleanEmail.includes('@') || !cleanEmail.includes('.')) {
-      triggerToast('Kripya apna valid Email Address daalein (e.g. name@gmail.com).');
+      triggerToast('Kripya apna valid Email Address daalein.');
       return;
     }
     if (formPass.trim().length < 4) {
@@ -685,9 +1107,10 @@ export default function App() {
       phone: cleanPhone,
       email: cleanEmail
     };
+    sfx.playWin();
     setUser(newUser);
     setAuthModalOpen(false);
-    triggerToast(`Welcome ${newUser.name}! Account successfully created.`);
+    triggerToast(`Welcome ${newUser.name}! VIP Account Ready.`);
     if (authTab === 'register') {
       setDepositStep(1);
       setDepositOpen(true);
@@ -715,6 +1138,7 @@ export default function App() {
       triggerToast('Valid 12-digit UTR / Reference number daalein.');
       return;
     }
+    sfx.playWin();
     const amt = Number(depositAmount);
     setDepositHistory((prev) => [
       {
@@ -730,10 +1154,23 @@ export default function App() {
     setUtrInput('');
     setDepositOpen(false);
     setDepositStep(1);
-    triggerToast(`₹${amt} Deposit submitted! Verification ke baad balance update hoga.`);
+    triggerToast(`₹${amt} Deposit submitted! Admin verification ke baad balance update hoga.`);
+  };
+
+  // Admin UTR Approve Action
+  const handleAdminApproveDeposit = (depId) => {
+    const target = depositHistory.find((d) => d.id === depId);
+    if (!target || target.status === 'Approved') return;
+    sfx.playWin();
+    setBalance((b) => b + target.amount);
+    setDepositHistory((prev) =>
+      prev.map((d) => (d.id === depId ? { ...d, status: 'Approved' } : d))
+    );
+    triggerToast(`Admin Approved ₹${target.amount}! Wallet balance updated.`);
   };
 
   const handleOpenWithdraw = () => {
+    sfx.playTap();
     if (balance <= 0) {
       triggerToast('Withdraw locked: Aapka wallet balance ₹0 hai. Pehle Deposit karein!');
       setDepositStep(1);
@@ -758,6 +1195,7 @@ export default function App() {
       triggerToast('Account Holder Name, Account Number aur IFSC Code sahi se bharein.');
       return;
     }
+    sfx.playWin();
     setBalance((b) => b - amt);
     setWithdrawHistory((prev) => [
       {
@@ -780,6 +1218,7 @@ export default function App() {
     e.preventDefault();
     const text = chatInput.trim();
     if (!text) return;
+    sfx.playTap();
     setChatMsgs((prev) => [...prev, { sender: 'user', text }]);
     setChatInput('');
 
@@ -795,66 +1234,13 @@ export default function App() {
       reply =
         'Bank Withdrawal ke liye wallet mein minimum ₹500 balance hona zaroori hai. Menu > Withdraw mein Account Number, IFSC Code aur Holder Name bharein.';
     } else if (q.includes('kyc') || q.includes('verify')) {
-      reply = 'ID Verification ke liye Left Menu > My Profile & ID Verification mein apna valid 10-character PAN number submit karein.';
+      reply = 'ID Verification ke liye VIP Profile section mein apna valid 10-character PAN number submit karein.';
     }
 
     setTimeout(() => {
+      sfx.playTap();
       setChatMsgs((prev) => [...prev, { sender: 'bot', text: reply }]);
     }, 450);
-  };
-
-  const handleMineClick = (cell) => {
-    const amt = Number(mineStake);
-    if (mineGrid.length === 0) {
-      if (amt <= 0 || amt > balance) {
-        triggerToast('Insufficient balance! Pehle Deposit karein.');
-        setDepositOpen(true);
-        return;
-      }
-      setBalance((b) => b - amt);
-    }
-    if (mineGrid.includes(cell)) return;
-    if (cell === bombIdx) {
-      recordBet('Diamond Mines', amt, '0x', 0, 'Lost');
-      setMineGrid([]);
-      setBombIdx(Math.floor(Math.random() * 9));
-      triggerToast('💥 Bomb! Game Over.');
-    } else {
-      setMineGrid((prev) => [...prev, cell]);
-    }
-  };
-
-  const handleMineCashout = () => {
-    if (mineGrid.length === 0) return;
-    const amt = Number(mineStake);
-    const mult = Number((1 + mineGrid.length * 0.4).toFixed(2));
-    const win = Math.round(amt * mult);
-    setBalance((b) => b + win);
-    recordBet('Diamond Mines', amt, `${mult}x`, win, 'Won');
-    setMineGrid([]);
-    setBombIdx(Math.floor(Math.random() * 9));
-    triggerToast(`💎 Cashed out ₹${win}!`);
-  };
-
-  const handleDicePlay = (side) => {
-    const amt = Number(diceStake);
-    if (amt <= 0 || amt > balance) {
-      triggerToast('Insufficient balance! Pehle Deposit karein.');
-      setDepositOpen(true);
-      return;
-    }
-    setBalance((b) => b - amt);
-    const roll = Math.floor(Math.random() * 12) + 1;
-    const isWin = (side === 'over' && roll >= 7) || (side === 'under' && roll < 7);
-    if (isWin) {
-      const win = amt * 2;
-      setBalance((b) => b + win);
-      recordBet('Lucky 7 Dice', amt, '2.0x', win, 'Won');
-      triggerToast(`🎲 Rolled ${roll}! Won ₹${win}`);
-    } else {
-      recordBet('Lucky 7 Dice', amt, '2.0x', 0, 'Lost');
-      triggerToast(`🎲 Rolled ${roll}. Lost ₹${amt}`);
-    }
   };
 
   const handlePlaceSportsBet = () => {
@@ -865,31 +1251,46 @@ export default function App() {
       setDepositOpen(true);
       return;
     }
+    sfx.playBet();
     setBalance((b) => b - amt);
     recordBet(betSlip.match, amt, `${betSlip.odds}x`, Math.round(amt * betSlip.odds), 'Active');
     triggerToast(`Sports Bet Placed: ₹${amt} @ ${betSlip.odds}x`);
     setBetSlip(null);
   };
 
-  const visibleGames = categoryFilter === 'All' ? GAMES : GAMES.filter((g) => g.category === categoryFilter);
+  // Filtered Games by Provider + Search Query
+  const filteredGames = GAME_CATALOG.filter((g) => {
+    const matchesProvider = providerFilter === 'All' || g.provider === providerFilter;
+    const matchesSearch =
+      g.title.toLowerCase().includes(searchQuery.toLowerCase()) ||
+      g.provider.toLowerCase().includes(searchQuery.toLowerCase());
+    return matchesProvider && matchesSearch;
+  });
+
+  const pendingDepositsCount = depositHistory.filter((d) => d.status !== 'Approved').length;
 
   return (
-    <div className="min-h-screen bg-[#070B12] text-white antialiased">
-      {/* Global Toast Notification */}
+    <div
+      onClick={() => sfx.init()}
+      className="min-h-screen bg-[#060910] font-sans text-white antialiased selection:bg-[#00E676] selection:text-black"
+    >
+      {/* Toast Notification */}
       {toast && (
-        <div className="fixed left-1/2 top-16 z-50 flex w-[92%] max-w-md -translate-x-1/2 items-center gap-2 rounded-2xl border border-[#00E676] bg-[#0D1522] px-4 py-3 text-xs font-bold text-[#00E676] shadow-2xl">
+        <div className="fixed left-1/2 top-16 z-50 flex w-[92%] max-w-md -translate-x-1/2 items-center gap-2 rounded-2xl border border-[#00E676] bg-[#0D1522]/95 px-4 py-3 text-xs font-bold text-[#00E676] shadow-2xl backdrop-blur-md">
           <CheckCircle2 className="h-4 w-4 shrink-0" />
           <span>{toast}</span>
         </div>
       )}
 
-      {/* --- FULL-PAGE GAME ARENA VIEW (When any game is tapped) --- */}
+      {/* --- FULL-PAGE GAME STUDIO --- */}
       {activeGame ? (
-        <div className="fixed inset-0 z-40 flex flex-col bg-[#070B12]">
-          {/* Dedicated Game Studio Header */}
-          <div className="flex items-center justify-between border-b border-white/10 bg-[#0C1320] px-4 py-3">
+        <div className="fixed inset-0 z-40 flex flex-col bg-[#060910]">
+          <div className="flex items-center justify-between border-b border-white/10 bg-[#0B121F] px-4 py-3">
             <button
-              onClick={() => setActiveGame(null)}
+              onClick={() => {
+                sfx.playTap();
+                setActiveGame(null);
+              }}
               className="flex items-center gap-1.5 rounded-xl border border-white/15 bg-[#152033] px-3 py-2 text-xs font-black text-white hover:border-[#D4AF37]"
             >
               <ArrowLeft className="h-4 w-4 text-[#D4AF37]" /> Lobby
@@ -897,164 +1298,142 @@ export default function App() {
 
             <div className="text-center">
               <h1 className="text-sm font-black tracking-wide text-[#D4AF37]">{activeGame.title}</h1>
-              <p className="text-[10px] font-semibold text-gray-400">{activeGame.provider}</p>
+              <p className="text-[10px] font-bold uppercase text-gray-400">{activeGame.provider} • LIVE</p>
             </div>
 
-            <div className="flex items-center overflow-hidden rounded-xl border border-[#D4AF37]/40 bg-[#131B28]">
-              <span className="px-3 py-1.5 text-xs font-black text-[#00E676]">
-                ₹{balance.toLocaleString('en-IN')}
-              </span>
-              <button
-                onClick={() => {
-                  setDepositStep(1);
-                  setDepositOpen(true);
-                }}
-                className="bg-[#00E676] px-2.5 py-1.5 text-black"
-              >
-                <Plus className="h-4 w-4 stroke-[3]" />
+            <div className="flex items-center gap-2">
+              <button onClick={toggleSound} className="rounded-xl border border-white/10 bg-[#141D2B] p-2">
+                {muted ? <VolumeX className="h-4 w-4 text-rose-400" /> : <Volume2 className="h-4 w-4 text-[#00E676]" />}
               </button>
-            </div>
-          </div>
-
-          {/* Full-Page Game Content */}
-          <div className="flex flex-1 flex-col overflow-y-auto">
-            {activeGame.id === 'aviator' && (
-              <AviatorFullScreen
-                balance={balance}
-                setBalance={setBalance}
-                onRecordBet={recordBet}
-                onNeedDeposit={() => {
-                  setDepositStep(1);
-                  setDepositOpen(true);
-                }}
-                showToast={triggerToast}
-              />
-            )}
-
-            {activeGame.id === 'icefishing' && (
-              <IceFishingFullScreen
-                balance={balance}
-                setBalance={setBalance}
-                onRecordBet={recordBet}
-                onNeedDeposit={() => {
-                  setDepositStep(1);
-                  setDepositOpen(true);
-                }}
-                showToast={triggerToast}
-              />
-            )}
-
-            {activeGame.id === 'mines' && (
-              <div className="mx-auto flex w-full max-w-xl flex-1 flex-col justify-center gap-4 p-4">
-                <div className="grid grid-cols-3 gap-3">
-                  {[0, 1, 2, 3, 4, 5, 6, 7, 8].map((cell) => (
-                    <button
-                      key={cell}
-                      onClick={() => handleMineClick(cell)}
-                      className={`flex h-24 items-center justify-center rounded-2xl border text-3xl font-black shadow-lg transition ${
-                        mineGrid.includes(cell)
-                          ? 'border-[#00E676] bg-[#00E676]/20 text-[#00E676]'
-                          : 'border-white/10 bg-[#131C2E] hover:border-[#D4AF37]'
-                      }`}
-                    >
-                      {mineGrid.includes(cell) ? '💎' : '?'}
-                    </button>
-                  ))}
-                </div>
-                <div className="flex gap-2 rounded-2xl border border-white/10 bg-[#111826] p-3">
-                  <input
-                    type="number"
-                    value={mineStake}
-                    onChange={(e) => setMineStake(e.target.value)}
-                    className="w-28 rounded-xl border border-white/15 bg-[#080C13] px-3 py-2.5 text-sm font-black"
-                  />
-                  <button
-                    onClick={handleMineCashout}
-                    className="flex-1 rounded-xl bg-[#00E676] py-3 text-xs font-black text-black"
-                  >
-                    CASHOUT WINNINGS
-                  </button>
-                </div>
-              </div>
-            )}
-
-            {activeGame.id === 'dice' && (
-              <div className="mx-auto flex w-full max-w-xl flex-1 flex-col justify-center gap-4 p-4 text-center">
-                <div className="rounded-3xl border border-[#D4AF37]/40 bg-gradient-to-b from-[#1A160B] to-[#0B0F17] p-8">
-                  <p className="text-5xl">🎲</p>
-                  <h3 className="mt-2 text-lg font-black text-[#D4AF37]">Roll 1–12 Instant 2x</h3>
-                  <p className="text-xs text-gray-400">Predict Under 7 or 7 & Above to double your stake</p>
-                </div>
-                <input
-                  type="number"
-                  value={diceStake}
-                  onChange={(e) => setDiceStake(e.target.value)}
-                  className="w-full rounded-2xl border border-white/15 bg-[#111826] px-4 py-3 text-center text-base font-black"
-                />
-                <div className="grid grid-cols-2 gap-3">
-                  <button
-                    onClick={() => handleDicePlay('under')}
-                    className="rounded-2xl bg-[#D4AF37] py-4 text-sm font-black text-black"
-                  >
-                    UNDER 7 (2x)
-                  </button>
-                  <button
-                    onClick={() => handleDicePlay('over')}
-                    className="rounded-2xl bg-[#00E676] py-4 text-sm font-black text-black"
-                  >
-                    7 & ABOVE (2x)
-                  </button>
-                </div>
-              </div>
-            )}
-
-            {!activeGame.playable && (
-              <div className="mx-auto flex max-w-md flex-1 flex-col items-center justify-center gap-4 p-6 text-center">
-                <div className="h-44 w-full overflow-hidden rounded-2xl border border-white/15">
-                  <GamePosterArt id={activeGame.id} />
-                </div>
-                <h2 className="text-xl font-black text-white">{activeGame.title} VIP Table</h2>
-                <p className="text-xs leading-relaxed text-gray-400">
-                  Live Dealer HD Stream requires a minimum active wallet balance of ₹100 to join the table.
-                </p>
+              <div className="flex items-center overflow-hidden rounded-xl border border-[#D4AF37]/40 bg-[#131B28]">
+                <span className="px-3 py-1.5 text-xs font-black tabular-nums text-[#00E676]">
+                  ₹{balance.toLocaleString('en-IN')}
+                </span>
                 <button
                   onClick={() => {
+                    sfx.playTap();
                     setDepositStep(1);
                     setDepositOpen(true);
                   }}
-                  className="w-full rounded-2xl bg-gradient-to-r from-[#00E676] to-emerald-500 py-3.5 text-sm font-black text-black"
+                  className="bg-[#00E676] px-2.5 py-1.5 text-black"
                 >
-                  Deposit Now to Join Table
+                  <Plus className="h-4 w-4 stroke-[3]" />
                 </button>
               </div>
+            </div>
+          </div>
+
+          <div className="flex flex-1 flex-col overflow-y-auto">
+            {activeGame.engine === 'aviator' && (
+              <AviatorTwinStudio
+                gameTitle={activeGame.title}
+                balance={balance}
+                setBalance={setBalance}
+                onRecordBet={recordBet}
+                onNeedDeposit={() => {
+                  setDepositStep(1);
+                  setDepositOpen(true);
+                }}
+                showToast={triggerToast}
+              />
+            )}
+            {activeGame.engine === 'wheel' && (
+              <CrazyWheelStudio
+                gameTitle={activeGame.title}
+                balance={balance}
+                setBalance={setBalance}
+                onRecordBet={recordBet}
+                onNeedDeposit={() => {
+                  setDepositStep(1);
+                  setDepositOpen(true);
+                }}
+                showToast={triggerToast}
+              />
+            )}
+            {activeGame.engine === 'fishing' && (
+              <CannonFishingStudio
+                gameTitle={activeGame.title}
+                balance={balance}
+                setBalance={setBalance}
+                onRecordBet={recordBet}
+                onNeedDeposit={() => {
+                  setDepositStep(1);
+                  setDepositOpen(true);
+                }}
+                showToast={triggerToast}
+              />
+            )}
+            {['plinko', 'mines', 'tower', 'wingo', 'dice', 'hilo'].includes(activeGame.engine) && (
+              <GenericProStudio
+                game={activeGame}
+                balance={balance}
+                setBalance={setBalance}
+                onRecordBet={recordBet}
+                onNeedDeposit={() => {
+                  setDepositStep(1);
+                  setDepositOpen(true);
+                }}
+                showToast={triggerToast}
+              />
             )}
           </div>
         </div>
       ) : (
         <>
-          {/* --- TOP HEADER BAR --- */}
+          {/* --- TOP HEADER --- */}
           <header className="sticky top-0 z-30 border-b border-white/10 bg-[#0A101A]/95 backdrop-blur-md">
             <div className="mx-auto flex max-w-6xl items-center justify-between px-3 py-2.5">
-              <div className="flex items-center gap-2.5">
+              <div className="flex items-center gap-2">
                 <button
-                  onClick={() => setDrawerOpen(true)}
+                  onClick={() => {
+                    sfx.playTap();
+                    setDrawerOpen(true);
+                  }}
                   className="rounded-xl border border-white/10 bg-[#141E2E] p-2 text-gray-200 hover:border-[#D4AF37]"
                 >
                   <Menu className="h-5 w-5" />
                 </button>
-                <div onClick={() => setActiveSection('lobby')} className="flex cursor-pointer items-center gap-2">
+                <div
+                  onClick={() => {
+                    sfx.playTap();
+                    setActiveSection('lobby');
+                  }}
+                  className="flex cursor-pointer items-center gap-2"
+                >
                   <img src="/assets/logo-icon.png" alt="W" className="h-8 w-8 rounded-lg object-contain" />
                   <img src="/assets/logo-wordmark.png" alt="WINZORA" className="h-6 object-contain sm:h-7" />
                 </div>
               </div>
 
-              <div className="flex items-center gap-2">
+              <div className="flex items-center gap-1.5 sm:gap-2">
+                {/* Secret Admin Control Trigger */}
+                <button
+                  onClick={() => {
+                    sfx.playTap();
+                    setAdminModalOpen(true);
+                  }}
+                  title="Admin UTR Control Room"
+                  className="relative rounded-xl border border-white/10 bg-[#141E2E] p-2 text-[#D4AF37] hover:border-[#D4AF37]"
+                >
+                  <ShieldAlert className="h-4 w-4" />
+                  {pendingDepositsCount > 0 && (
+                    <span className="absolute -right-1 -top-1 flex h-4 w-4 items-center justify-center rounded-full bg-[#FF2E4C] text-[9px] font-black text-white">
+                      {pendingDepositsCount}
+                    </span>
+                  )}
+                </button>
+
+                <button onClick={toggleSound} className="rounded-xl border border-white/10 bg-[#141E2E] p-2">
+                  {muted ? <VolumeX className="h-4 w-4 text-rose-400" /> : <Volume2 className="h-4 w-4 text-[#00E676]" />}
+                </button>
+
                 <div className="flex items-center overflow-hidden rounded-xl border border-[#D4AF37]/40 bg-[#131B28]">
-                  <div className="px-3 py-1.5 text-xs font-black text-[#00E676]">
+                  <div className="px-2.5 py-1.5 text-xs font-black tabular-nums text-[#00E676]">
                     ₹{balance.toLocaleString('en-IN')}
                   </div>
                   <button
                     onClick={() => {
+                      sfx.playTap();
                       setDepositStep(1);
                       setDepositOpen(true);
                     }}
@@ -1065,32 +1444,37 @@ export default function App() {
                 </div>
 
                 {!user ? (
-                  <div className="flex items-center gap-1.5">
+                  <div className="flex items-center gap-1">
                     <button
                       onClick={() => {
+                        sfx.playTap();
                         setAuthTab('login');
                         setAuthModalOpen(true);
                       }}
-                      className="rounded-xl border border-white/15 bg-[#141D2B] px-3 py-1.5 text-xs font-bold text-white"
+                      className="rounded-xl border border-white/15 bg-[#141D2B] px-2.5 py-1.5 text-xs font-bold text-white"
                     >
                       Login
                     </button>
                     <button
                       onClick={() => {
+                        sfx.playTap();
                         setAuthTab('register');
                         setAuthModalOpen(true);
                       }}
-                      className="rounded-xl bg-[#D4AF37] px-3 py-1.5 text-xs font-black text-black"
+                      className="rounded-xl bg-[#D4AF37] px-2.5 py-1.5 text-xs font-black text-black"
                     >
-                      Register
+                      Join
                     </button>
                   </div>
                 ) : (
                   <button
-                    onClick={() => setActiveSection('profile')}
-                    className="flex items-center gap-1.5 rounded-xl border border-[#D4AF37]/40 bg-[#141D2B] px-2.5 py-1.5 text-xs font-bold text-[#D4AF37]"
+                    onClick={() => {
+                      sfx.playTap();
+                      setActiveSection('profile');
+                    }}
+                    className="flex items-center gap-1 rounded-xl border border-[#D4AF37]/40 bg-[#141D2B] px-2.5 py-1.5 text-xs font-bold text-[#D4AF37]"
                   >
-                    <User className="h-3.5 w-3.5" />
+                    <Crown className="h-3.5 w-3.5" />
                     <span className="hidden sm:inline">{user.id}</span>
                   </button>
                 )}
@@ -1110,14 +1494,13 @@ export default function App() {
                     </button>
                   </div>
 
-                  {/* User Card */}
-                  <div className="rounded-2xl border border-[#D4AF37]/30 bg-[#131D2E] p-3.5">
+                  <div className="rounded-2xl border border-[#D4AF37]/30 bg-gradient-to-br from-[#172236] to-[#0E1522] p-3.5">
                     {user ? (
                       <div className="space-y-1">
                         <div className="flex items-center justify-between">
                           <span className="text-xs font-black text-white">{user.name}</span>
-                          <span className="rounded bg-[#00E676]/20 px-1.5 py-0.5 text-[10px] font-bold text-[#00E676]">
-                            {kycVerified ? 'KYC Verified' : user.id}
+                          <span className="rounded bg-[#D4AF37]/20 px-1.5 py-0.5 text-[10px] font-black text-[#D4AF37]">
+                            {vipTier}
                           </span>
                         </div>
                         <p className="text-[11px] text-gray-300">+91 {user.phone}</p>
@@ -1125,7 +1508,7 @@ export default function App() {
                       </div>
                     ) : (
                       <div className="flex items-center justify-between">
-                        <span className="text-xs font-bold text-gray-300">Not Logged In</span>
+                        <span className="text-xs font-bold text-gray-300">Guest Account</span>
                         <button
                           onClick={() => {
                             setDrawerOpen(false);
@@ -1140,7 +1523,6 @@ export default function App() {
                     )}
                   </div>
 
-                  {/* Deposit & Bank Withdraw */}
                   <div className="grid grid-cols-2 gap-2">
                     <button
                       onClick={() => {
@@ -1163,26 +1545,24 @@ export default function App() {
                     </button>
                   </div>
 
-                  {/* Main Links */}
                   <div className="space-y-1 text-xs font-bold">
                     {[
-                      { id: 'lobby', label: 'Casino & Sports Lobby', icon: Gamepad2 },
-                      { id: 'profile', label: 'My Profile & ID Verification', icon: ShieldCheck },
+                      { id: 'lobby', label: 'All 32+ Casino & Crash Games', icon: Gamepad2 },
+                      { id: 'profile', label: 'VIP Profile & ID Verification', icon: ShieldCheck },
                       { id: 'history', label: 'Deposit / Withdraw / Bet History', icon: History },
-                      { id: 'bonus', label: 'VIP Bonuses & Promotions', icon: Gift }
+                      { id: 'bonus', label: 'VIP Bonuses & Cashback', icon: Gift }
                     ].map((item) => {
                       const Icon = item.icon;
                       return (
                         <button
                           key={item.id}
                           onClick={() => {
+                            sfx.playTap();
                             setActiveSection(item.id);
                             setDrawerOpen(false);
                           }}
                           className={`flex w-full items-center justify-between rounded-xl px-3 py-2.5 ${
-                            activeSection === item.id
-                              ? 'bg-[#D4AF37] text-black'
-                              : 'text-gray-300 hover:bg-white/5'
+                            activeSection === item.id ? 'bg-[#D4AF37] text-black' : 'text-gray-300 hover:bg-white/5'
                           }`}
                         >
                           <span className="flex items-center gap-2.5">
@@ -1192,29 +1572,20 @@ export default function App() {
                         </button>
                       );
                     })}
-                  </div>
 
-                  {/* Categories */}
-                  <div className="border-t border-white/10 pt-3">
-                    <p className="mb-1.5 px-2 text-[10px] font-extrabold uppercase tracking-wider text-gray-500">
-                      Game Categories
-                    </p>
-                    <div className="space-y-1 text-xs font-semibold text-gray-300">
-                      {['All', 'Crash', 'Fishing', 'Live Dealer', 'Casino'].map((cat) => (
-                        <button
-                          key={cat}
-                          onClick={() => {
-                            setCategoryFilter(cat);
-                            setActiveSection('lobby');
-                            setDrawerOpen(false);
-                          }}
-                          className="flex w-full items-center justify-between rounded-lg px-3 py-2 hover:bg-white/5"
-                        >
-                          <span>{cat} Games</span>
-                          <span className="text-[10px] font-bold text-[#00E676]">LIVE</span>
-                        </button>
-                      ))}
-                    </div>
+                    <button
+                      onClick={() => {
+                        sfx.playTap();
+                        setDrawerOpen(false);
+                        setAdminModalOpen(true);
+                      }}
+                      className="flex w-full items-center justify-between rounded-xl border border-[#D4AF37]/30 bg-[#D4AF37]/10 px-3 py-2.5 text-[#D4AF37]"
+                    >
+                      <span className="flex items-center gap-2.5">
+                        <ShieldAlert className="h-4 w-4" /> Admin UTR Approval Panel
+                      </span>
+                      <span className="rounded bg-[#FF2E4C] px-1.5 py-0.5 text-[10px] text-white">{pendingDepositsCount}</span>
+                    </button>
                   </div>
                 </div>
 
@@ -1236,74 +1607,121 @@ export default function App() {
           )}
 
           {/* --- MAIN CONTENT --- */}
-          <main className="mx-auto max-w-6xl space-y-6 px-3 py-5 pb-20">
-            {/* PROFILE & KYC SECTION */}
+          <main className="mx-auto max-w-6xl space-y-5 px-3 py-4 pb-24">
+            {/* VIP PROFILE HUB */}
             {activeSection === 'profile' && (
-              <section className="space-y-4 rounded-3xl border border-white/10 bg-[#0E1522] p-5">
-                <div className="flex items-center justify-between border-b border-white/10 pb-3">
-                  <h2 className="text-base font-black text-[#D4AF37]">Account Profile & ID Verification</h2>
-                  <button
-                    onClick={() => setActiveSection('lobby')}
-                    className="rounded-xl bg-white/10 px-3 py-1.5 text-xs font-bold"
-                  >
-                    Back to Games
-                  </button>
-                </div>
-
+              <section className="space-y-4">
                 {!user ? (
-                  <div className="py-8 text-center">
-                    <p className="mb-3 text-xs text-gray-300">Profile details dekhne ke liye pehle Register ya Login karein.</p>
+                  <div className="rounded-3xl border border-white/10 bg-[#0E1522] p-8 text-center">
+                    <Crown className="mx-auto mb-2 h-10 w-10 text-[#D4AF37]" />
+                    <h2 className="text-base font-black text-white">VIP Profile & KYC Dashboard</h2>
+                    <p className="mt-1 mb-4 text-xs text-gray-400">Apna VIP rank, stats, aur KYC status dekhne ke liye Register ya Login karein.</p>
                     <button
                       onClick={() => setAuthModalOpen(true)}
-                      className="rounded-xl bg-[#00E676] px-5 py-2.5 text-xs font-black text-black"
+                      className="rounded-xl bg-[#00E676] px-6 py-3 text-xs font-black text-black"
                     >
                       Register / Login Now
                     </button>
                   </div>
                 ) : (
-                  <div className="grid gap-4 md:grid-cols-2">
-                    <div className="space-y-2.5 rounded-2xl border border-white/10 bg-[#080C13] p-4 text-xs">
-                      <p className="text-gray-400">Player ID: <span className="font-bold text-white">{user.id}</span></p>
-                      <p className="text-gray-400">Account Name: <span className="font-bold text-white">{user.name}</span></p>
-                      <p className="text-gray-400">Mobile Number: <span className="font-bold text-white">+91 {user.phone}</span></p>
-                      <p className="text-gray-400">Email Address: <span className="font-bold text-white">{user.email}</span></p>
-                      <p className="text-gray-400">Wallet Balance: <span className="font-black text-[#00E676]">₹{balance}</span></p>
+                  <>
+                    <div className="relative overflow-hidden rounded-3xl border border-[#D4AF37]/50 bg-gradient-to-br from-[#1B263B] via-[#101827] to-[#291E08] p-5 shadow-2xl">
+                      <div className="flex items-start justify-between">
+                        <div>
+                          <span className="inline-flex items-center gap-1 rounded-full bg-[#D4AF37]/20 px-2.5 py-0.5 text-[10px] font-black text-[#D4AF37]">
+                            <Crown className="h-3 w-3" /> {vipTier}
+                          </span>
+                          <h2 className="mt-2 text-xl font-black text-white">{user.name}</h2>
+                          <p className="font-mono text-xs text-gray-400">UID: {user.id}</p>
+                        </div>
+                        <div className="text-right">
+                          <p className="text-[10px] font-bold uppercase text-gray-400">Wallet Balance</p>
+                          <p className="text-2xl font-black tabular-nums text-[#00E676]">₹{balance.toLocaleString('en-IN')}</p>
+                        </div>
+                      </div>
+
+                      <div className="mt-4 space-y-1.5">
+                        <div className="flex justify-between text-[11px] font-bold">
+                          <span className="text-gray-300">VIP Level Progress</span>
+                          <span className="text-[#D4AF37]">{vipProgress}% to Next Tier</span>
+                        </div>
+                        <div className="h-2 w-full overflow-hidden rounded-full bg-black/50">
+                          <div
+                            style={{ width: `${Math.max(8, vipProgress)}%` }}
+                            className="h-full rounded-full bg-gradient-to-r from-[#D4AF37] to-[#00E676]"
+                          />
+                        </div>
+                      </div>
+
+                      <div className="mt-4 grid grid-cols-3 gap-2 rounded-2xl border border-white/10 bg-black/35 p-3 text-center">
+                        <div>
+                          <p className="text-[10px] font-bold text-gray-400">TOTAL BETS</p>
+                          <p className="text-sm font-black tabular-nums text-white">{betHistory.length}</p>
+                        </div>
+                        <div>
+                          <p className="text-[10px] font-bold text-gray-400">WAGERED</p>
+                          <p className="text-sm font-black tabular-nums text-[#D4AF37]">₹{totalWagered}</p>
+                        </div>
+                        <div>
+                          <p className="text-[10px] font-bold text-gray-400">TOTAL WON</p>
+                          <p className="text-sm font-black tabular-nums text-[#00E676]">₹{totalWon}</p>
+                        </div>
+                      </div>
                     </div>
 
-                    <div className="space-y-3 rounded-2xl border border-[#D4AF37]/30 bg-[#080C13] p-4">
-                      <div className="flex items-center justify-between">
-                        <span className="text-xs font-black text-[#D4AF37]">ID VERIFICATION (KYC)</span>
-                        <span
-                          className={`rounded px-2 py-0.5 text-[10px] font-bold ${
-                            kycVerified ? 'bg-[#00E676]/20 text-[#00E676]' : 'bg-amber-500/20 text-amber-400'
-                          }`}
-                        >
-                          {kycVerified ? 'VERIFIED' : 'PENDING'}
-                        </span>
+                    <div className="grid gap-4 md:grid-cols-2">
+                      <div className="space-y-2.5 rounded-3xl border border-white/10 bg-[#0E1522] p-5 text-xs">
+                        <h3 className="mb-2 text-sm font-black text-white">Account Security & Contact</h3>
+                        <div className="flex justify-between border-b border-white/5 pb-2">
+                          <span className="text-gray-400">Registered Phone</span>
+                          <span className="font-bold text-white">+91 {user.phone}</span>
+                        </div>
+                        <div className="flex justify-between border-b border-white/5 pb-2">
+                          <span className="text-gray-400">Verified Email</span>
+                          <span className="font-bold text-white">{user.email}</span>
+                        </div>
+                        <div className="flex justify-between">
+                          <span className="text-gray-400">Account Currency</span>
+                          <span className="font-black text-[#00E676]">INR (₹)</span>
+                        </div>
                       </div>
-                      <input
-                        type="text"
-                        placeholder="Enter 10-Digit PAN (e.g. ABCDE1234F)"
-                        value={kycPan}
-                        onChange={(e) => setKycPan(e.target.value.toUpperCase())}
-                        disabled={kycVerified}
-                        className="w-full rounded-xl border border-white/15 bg-[#111826] px-3 py-2.5 text-xs uppercase"
-                      />
-                      <button
-                        onClick={() => {
-                          if (!/^[A-Z]{5}[0-9]{4}[A-Z]{1}$/.test(kycPan.trim())) {
-                            triggerToast('Valid 10-character PAN number daalein (e.g. ABCDE1234F).');
-                            return;
-                          }
-                          setKycVerified(true);
-                          triggerToast('KYC ID Verified Successfully!');
-                        }}
-                        className="w-full rounded-xl bg-[#D4AF37] py-2.5 text-xs font-black text-black"
-                      >
-                        {kycVerified ? 'ID Verified ✓' : 'Verify PAN Identity'}
-                      </button>
+
+                      <div className="space-y-3 rounded-3xl border border-[#D4AF37]/30 bg-[#0E1522] p-5">
+                        <div className="flex items-center justify-between">
+                          <span className="text-sm font-black text-[#D4AF37]">ID Verification (KYC)</span>
+                          <span
+                            className={`rounded-full px-2.5 py-0.5 text-[10px] font-black ${
+                              kycVerified ? 'bg-[#00E676]/20 text-[#00E676]' : 'bg-amber-500/20 text-amber-400'
+                            }`}
+                          >
+                            {kycVerified ? 'VERIFIED ✓' : 'REQUIRED'}
+                          </span>
+                        </div>
+                        <input
+                          type="text"
+                          placeholder="Enter 10-Digit PAN (e.g. ABCDE1234F)"
+                          value={kycPan}
+                          onChange={(e) => setKycPan(e.target.value.toUpperCase())}
+                          disabled={kycVerified}
+                          className="w-full rounded-xl border border-white/15 bg-[#070B12] px-3.5 py-2.5 text-xs uppercase"
+                        />
+                        <button
+                          onClick={() => {
+                            if (!/^[A-Z]{5}[0-9]{4}[A-Z]{1}$/.test(kycPan.trim())) {
+                              triggerToast('Valid 10-character PAN number daalein (e.g. ABCDE1234F).');
+                              return;
+                            }
+                            sfx.playWin();
+                            setKycVerified(true);
+                            triggerToast('KYC Identity Verified Successfully!');
+                          }}
+                          className="w-full rounded-xl bg-[#D4AF37] py-2.5 text-xs font-black text-black"
+                        >
+                          {kycVerified ? 'Identity Verified ✓' : 'Complete PAN Verification'}
+                        </button>
+                      </div>
                     </div>
-                  </div>
+                  </>
                 )}
               </section>
             )}
@@ -1329,7 +1747,10 @@ export default function App() {
                   ].map((t) => (
                     <button
                       key={t.id}
-                      onClick={() => setHistoryTab(t.id)}
+                      onClick={() => {
+                        sfx.playTap();
+                        setHistoryTab(t.id);
+                      }}
                       className={`rounded-xl py-2 text-[11px] font-black ${
                         historyTab === t.id ? 'bg-[#D4AF37] text-black' : 'text-gray-400'
                       }`}
@@ -1350,7 +1771,11 @@ export default function App() {
                             <p className="font-bold text-white">₹{d.amount} via {d.method}</p>
                             <p className="text-[11px] text-gray-400">UTR: {d.utr} • {d.time}</p>
                           </div>
-                          <span className="rounded bg-amber-500/20 px-2 py-1 text-[10px] font-bold text-amber-300">
+                          <span
+                            className={`rounded px-2 py-1 text-[10px] font-bold ${
+                              d.status === 'Approved' ? 'bg-[#00E676]/20 text-[#00E676]' : 'bg-amber-500/20 text-amber-300'
+                            }`}
+                          >
                             {d.status}
                           </span>
                         </div>
@@ -1390,7 +1815,7 @@ export default function App() {
                             <p className="font-bold text-white">{b.game} ({b.odds})</p>
                             <p className="text-[11px] text-gray-400">Stake: ₹{b.stake} • {b.time}</p>
                           </div>
-                          <span className={`font-black ${b.status === 'Won' ? 'text-[#00E676]' : 'text-rose-400'}`}>
+                          <span className={`font-black tabular-nums ${b.status === 'Won' ? 'text-[#00E676]' : 'text-rose-400'}`}>
                             {b.status === 'Won' ? `+₹${b.win}` : b.status}
                           </span>
                         </div>
@@ -1401,25 +1826,25 @@ export default function App() {
               </section>
             )}
 
-            {/* LOBBY SECTION */}
+            {/* MAIN CROREBET LOBBY */}
             {(activeSection === 'lobby' || activeSection === 'bonus') && (
               <>
-                {/* Hero Banner */}
                 <section className="relative overflow-hidden rounded-3xl border border-[#D4AF37]/40 bg-gradient-to-r from-[#111B2E] via-[#0D1A18] to-[#241A08] p-5 shadow-xl">
                   <div className="flex items-center justify-between gap-4">
                     <div className="space-y-2">
                       <span className="inline-flex items-center gap-1 rounded-full bg-[#D4AF37]/20 px-3 py-1 text-[10px] font-black text-[#D4AF37]">
-                        <Crown className="h-3 w-3" /> WINZORA VIP EXCHANGE
+                        <Crown className="h-3 w-3" /> WINZORA OFFICIAL EXCHANGE
                       </span>
                       <h1 className="text-2xl font-black leading-tight sm:text-4xl">
-                        200% First Deposit Bonus up to <span className="text-[#00E676]">₹50,000</span>
+                        200% Welcome Bonus up to <span className="text-[#00E676]">₹50,000</span>
                       </h1>
                       <p className="text-xs text-gray-300">
-                        Instant UPI QR Deposit • Fast Bank Account Payouts • 24/7 Live Games
+                        Spribe • Evolution • Jili • Pragmatic Play • Instant UPI QR & Bank Payouts
                       </p>
                       <div className="flex flex-wrap gap-2 pt-1">
                         <button
                           onClick={() => {
+                            sfx.playTap();
                             setDepositStep(1);
                             setDepositOpen(true);
                           }}
@@ -1428,10 +1853,13 @@ export default function App() {
                           + Deposit Now
                         </button>
                         <button
-                          onClick={() => setActiveSection('history')}
-                          className="rounded-xl border border-white/15 bg-white/5 px-4 py-2.5 text-xs font-bold text-white"
+                          onClick={() => {
+                            sfx.playTap();
+                            setActiveGame(GAME_CATALOG[0]);
+                          }}
+                          className="rounded-xl border border-[#FF2E4C]/50 bg-[#FF2E4C]/15 px-4 py-2.5 text-xs font-black text-[#FF2E4C]"
                         >
-                          View History
+                          ✈️ Play Aviator Live
                         </button>
                       </div>
                     </div>
@@ -1443,62 +1871,78 @@ export default function App() {
                   </div>
                 </section>
 
-                {/* Category Tabs */}
-                <div className="flex gap-2 overflow-x-auto pb-1 no-scrollbar">
-                  {['All', 'Crash', 'Fishing', 'Live Dealer', 'Casino'].map((cat) => (
-                    <button
-                      key={cat}
-                      onClick={() => setCategoryFilter(cat)}
-                      className={`shrink-0 rounded-xl px-4 py-2 text-xs font-black transition ${
-                        categoryFilter === cat
-                          ? 'bg-[#D4AF37] text-black'
-                          : 'border border-white/10 bg-[#101724] text-gray-300'
-                      }`}
-                    >
-                      {cat}
-                    </button>
-                  ))}
+                {/* Live Search Bar + Provider Filter Pills */}
+                <div className="space-y-2.5">
+                  <div className="relative">
+                    <Search className="absolute left-3.5 top-1/2 h-4 w-4 -translate-y-1/2 text-gray-400" />
+                    <input
+                      type="text"
+                      value={searchQuery}
+                      onChange={(e) => setSearchQuery(e.target.value)}
+                      placeholder="Search 32+ games (Aviator, Crazy Time, Mega Fishing, Plinko, WinGo)..."
+                      className="w-full rounded-2xl border border-white/10 bg-[#0F1624] py-3 pl-10 pr-4 text-xs text-white placeholder-gray-500 focus:border-[#D4AF37] focus:outline-none"
+                    />
+                  </div>
+
+                  <div className="flex gap-2 overflow-x-auto pb-1 no-scrollbar">
+                    {['All', 'Spribe', 'Evolution', 'Jili', 'Pragmatic', 'Winzora'].map((prov) => (
+                      <button
+                        key={prov}
+                        onClick={() => {
+                          sfx.playTap();
+                          setProviderFilter(prov);
+                        }}
+                        className={`shrink-0 rounded-xl px-3.5 py-2 text-xs font-black transition ${
+                          providerFilter === prov
+                            ? 'bg-[#D4AF37] text-black'
+                            : 'border border-white/10 bg-[#101724] text-gray-300'
+                        }`}
+                      >
+                        {prov}
+                      </button>
+                    ))}
+                  </div>
                 </div>
 
-                {/* REALISTIC FULL-ART GAME CARDS */}
+                {/* 32+ SEARCHABLE GAMES GRID */}
                 <section className="space-y-3">
                   <div className="flex items-center justify-between">
                     <h2 className="flex items-center gap-2 text-base font-black">
-                      <Flame className="h-5 w-5 text-[#FF2E4C]" /> TOP CASINO & CRASH GAMES
+                      <Flame className="h-5 w-5 text-[#FF2E4C]" /> CASINO & CRASH LOBBY ({filteredGames.length})
                     </h2>
-                    <span className="text-[11px] font-bold text-[#00E676]">Tap to Open Full-Screen</span>
+                    <span className="text-[11px] font-bold text-[#00E676]">Full-Screen Live Engines</span>
                   </div>
 
-                  <div className="grid grid-cols-2 gap-3.5 sm:grid-cols-3">
-                    {visibleGames.map((game) => (
+                  <div className="grid grid-cols-2 gap-3 sm:grid-cols-4">
+                    {filteredGames.map((game) => (
                       <div
                         key={game.id}
-                        onClick={() => setActiveGame(game)}
-                        className="group relative cursor-pointer overflow-hidden rounded-3xl border border-white/15 bg-[#0D1420] shadow-xl transition hover:-translate-y-1 hover:border-[#00E676]"
+                        onClick={() => {
+                          sfx.playTap();
+                          setActiveGame(game);
+                        }}
+                        className={`group relative cursor-pointer overflow-hidden rounded-3xl border border-white/15 bg-gradient-to-b ${game.color} shadow-xl transition hover:-translate-y-1 hover:border-[#00E676]`}
                       >
-                        {/* Full-Bleed Custom SVG Artwork Cover */}
-                        <div className="relative h-36 w-full overflow-hidden sm:h-44">
-                          <GamePosterArt id={game.id} />
-                          <div className="absolute inset-0 bg-gradient-to-t from-[#0D1420] via-transparent to-black/30" />
-
-                          {/* Top Badges */}
+                        <div className="relative h-32 w-full overflow-hidden">
+                          <GameCardArtwork engine={game.engine} accent={game.accent} />
                           <div className="absolute left-2.5 right-2.5 top-2.5 flex items-center justify-between">
-                            <span className={`rounded-full px-2.5 py-0.5 text-[10px] font-black shadow ${game.badgeColor}`}>
+                            <span
+                              style={{ backgroundColor: game.accent }}
+                              className="rounded-full px-2 py-0.5 text-[9px] font-black text-black shadow"
+                            >
                               {game.badge}
                             </span>
-                            <span className="flex items-center gap-1 rounded-full bg-black/70 px-2 py-0.5 text-[10px] font-bold text-gray-200 backdrop-blur-xs">
+                            <span className="flex items-center gap-1 rounded-full bg-black/70 px-2 py-0.5 text-[9px] font-bold text-gray-200">
                               <Users className="h-2.5 w-2.5 text-[#00E676]" /> {game.players}
                             </span>
                           </div>
                         </div>
 
-                        {/* Card Footer */}
-                        <div className="p-3.5 pt-1">
-                          <h3 className="text-base font-black tracking-tight text-white">{game.title}</h3>
-                          <p className="text-[10px] font-bold tracking-wider text-gray-400">{game.provider}</p>
-
-                          <button className="mt-3 w-full rounded-xl bg-gradient-to-r from-[#1A2538] to-[#223047] py-2.5 text-xs font-black text-white transition group-hover:from-[#00E676] group-hover:to-emerald-500 group-hover:text-black">
-                            PLAY FULL SCREEN
+                        <div className="p-3 pt-0">
+                          <h3 className="truncate text-sm font-black text-white">{game.title}</h3>
+                          <p className="text-[10px] font-bold uppercase tracking-wider text-gray-400">{game.provider}</p>
+                          <button className="mt-2.5 w-full rounded-xl bg-white/10 py-2 text-[11px] font-black text-white transition group-hover:bg-[#00E676] group-hover:text-black">
+                            PLAY NOW
                           </button>
                         </div>
                       </div>
@@ -1512,7 +1956,7 @@ export default function App() {
                     <h2 className="flex items-center gap-2 text-base font-black">
                       <Trophy className="h-5 w-5 text-[#D4AF37]" /> LIVE SPORTSBOOK
                     </h2>
-                    <span className="text-[11px] font-bold text-[#00E676]">Instant Settlement</span>
+                    <span className="text-[11px] font-bold text-[#00E676]">Instant Odds</span>
                   </div>
 
                   <div className="grid gap-3 md:grid-cols-3">
@@ -1525,18 +1969,24 @@ export default function App() {
                         <p className="mb-3 text-sm font-extrabold">{m.match}</p>
                         <div className="grid grid-cols-2 gap-2">
                           <button
-                            onClick={() => setBetSlip({ match: m.match, pick: m.t1, odds: m.o1 })}
+                            onClick={() => {
+                              sfx.playTap();
+                              setBetSlip({ match: m.match, pick: m.t1, odds: m.o1 });
+                            }}
                             className="flex items-center justify-between rounded-xl bg-[#162133] px-3 py-2 text-xs font-black hover:ring-1 hover:ring-[#00E676]"
                           >
                             <span className="text-gray-400">{m.t1}</span>
-                            <span className="text-[#00E676]">{m.o1}</span>
+                            <span className="tabular-nums text-[#00E676]">{m.o1}</span>
                           </button>
                           <button
-                            onClick={() => setBetSlip({ match: m.match, pick: m.t2, odds: m.o2 })}
+                            onClick={() => {
+                              sfx.playTap();
+                              setBetSlip({ match: m.match, pick: m.t2, odds: m.o2 });
+                            }}
                             className="flex items-center justify-between rounded-xl bg-[#162133] px-3 py-2 text-xs font-black hover:ring-1 hover:ring-[#00E676]"
                           >
                             <span className="text-gray-400">{m.t2}</span>
-                            <span className="text-[#00E676]">{m.o2}</span>
+                            <span className="tabular-nums text-[#00E676]">{m.o2}</span>
                           </button>
                         </div>
                       </div>
@@ -1574,7 +2024,138 @@ export default function App() {
               </>
             )}
           </main>
+
+          {/* --- BOTTOM NAVIGATION DOCK --- */}
+          <nav className="fixed bottom-0 left-0 right-0 z-30 border-t border-white/10 bg-[#0B111C]/95 px-2 py-1.5 backdrop-blur-md">
+            <div className="mx-auto flex max-w-md items-center justify-around">
+              {[
+                { id: 'lobby', label: 'Casino', icon: Gamepad2 },
+                { id: 'crash', label: 'Aviator', icon: Flame, action: () => setActiveGame(GAME_CATALOG[0]) },
+                {
+                  id: 'deposit',
+                  label: 'Deposit',
+                  icon: Plus,
+                  highlight: true,
+                  action: () => {
+                    setDepositStep(1);
+                    setDepositOpen(true);
+                  }
+                },
+                { id: 'history', label: 'History', icon: History },
+                { id: 'profile', label: 'VIP Profile', icon: Crown }
+              ].map((nav) => {
+                const Icon = nav.icon;
+                const isActive = activeSection === nav.id;
+                return (
+                  <button
+                    key={nav.id}
+                    onClick={() => {
+                      sfx.playTap();
+                      if (nav.action) nav.action();
+                      else setActiveSection(nav.id);
+                    }}
+                    className={`flex flex-col items-center gap-0.5 rounded-xl px-3 py-1 text-[10px] font-black transition ${
+                      nav.highlight
+                        ? '-mt-5 rounded-2xl bg-gradient-to-r from-[#00E676] to-emerald-500 p-3 text-black shadow-lg'
+                        : isActive
+                        ? 'text-[#D4AF37]'
+                        : 'text-gray-400'
+                    }`}
+                  >
+                    <Icon className="h-4 w-4" />
+                    {!nav.highlight && <span>{nav.label}</span>}
+                  </button>
+                );
+              })}
+            </div>
+          </nav>
         </>
+      )}
+
+      {/* --- SECRET ADMIN CONTROL ROOM MODAL (PIN: 7860) --- */}
+      {adminModalOpen && (
+        <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/85 p-4 backdrop-blur-sm">
+          <div className="w-full max-w-lg rounded-3xl border border-[#D4AF37]/50 bg-[#0D1422] p-5 shadow-2xl">
+            <div className="mb-4 flex items-center justify-between border-b border-white/10 pb-3">
+              <h3 className="flex items-center gap-2 text-base font-black text-[#D4AF37]">
+                <ShieldAlert className="h-5 w-5" /> WINZORA ADMIN CONTROL PANEL
+              </h3>
+              <button
+                onClick={() => {
+                  sfx.playTap();
+                  setAdminModalOpen(false);
+                }}
+              >
+                <X className="h-5 w-5 text-gray-400" />
+              </button>
+            </div>
+
+            {!adminUnlocked ? (
+              <div className="space-y-3 text-center">
+                <p className="text-xs text-gray-400">Enter 4-Digit Admin Security PIN (Default: 7860)</p>
+                <input
+                  type="password"
+                  maxLength={4}
+                  value={adminPinInput}
+                  onChange={(e) => setAdminPinInput(e.target.value)}
+                  placeholder="••••"
+                  className="mx-auto block w-40 rounded-xl border border-white/15 bg-[#070B12] px-4 py-3 text-center text-lg font-black tracking-[0.5em]"
+                />
+                <button
+                  onClick={() => {
+                    if (adminPinInput === '7860') {
+                      sfx.playWin();
+                      setAdminUnlocked(true);
+                    } else {
+                      sfx.playCrash();
+                      triggerToast('Wrong Admin PIN!');
+                    }
+                  }}
+                  className="w-full rounded-xl bg-[#D4AF37] py-3 text-xs font-black text-black"
+                >
+                  UNLOCK ADMIN DASHBOARD
+                </button>
+              </div>
+            ) : (
+              <div className="max-h-[65vh] space-y-4 overflow-y-auto text-xs">
+                <div className="flex items-center justify-between rounded-xl bg-[#070B12] p-3">
+                  <span>Current Player Balance:</span>
+                  <span className="text-base font-black text-[#00E676]">₹{balance}</span>
+                </div>
+
+                <div>
+                  <p className="mb-2 font-black text-[#D4AF37]">DEPOSIT UTR REQUESTS ({depositHistory.length})</p>
+                  {depositHistory.length === 0 ? (
+                    <p className="text-gray-500">Koi deposit UTR request pending nahi hai.</p>
+                  ) : (
+                    <div className="space-y-2">
+                      {depositHistory.map((d) => (
+                        <div key={d.id} className="flex items-center justify-between rounded-xl border border-white/10 bg-[#070B12] p-3">
+                          <div>
+                            <p className="font-black text-white">₹{d.amount} • {d.method}</p>
+                            <p className="font-mono text-[11px] text-gray-400">UTR: {d.utr}</p>
+                          </div>
+                          {d.status === 'Approved' ? (
+                            <span className="rounded bg-[#00E676]/20 px-2.5 py-1 text-[10px] font-black text-[#00E676]">
+                              APPROVED ✓
+                            </span>
+                          ) : (
+                            <button
+                              onClick={() => handleAdminApproveDeposit(d.id)}
+                              className="rounded-lg bg-[#00E676] px-3 py-1.5 text-[11px] font-black text-black"
+                            >
+                              Approve +₹{d.amount}
+                            </button>
+                          )}
+                        </div>
+                      ))}
+                    </div>
+                  )}
+                </div>
+              </div>
+            )}
+          </div>
+        </div>
       )}
 
       {/* --- 2-STEP DEPOSIT MODAL --- */}
@@ -1603,7 +2184,10 @@ export default function App() {
                       <button
                         key={m.name}
                         type="button"
-                        onClick={() => setPayMethod(m.name)}
+                        onClick={() => {
+                          sfx.playTap();
+                          setPayMethod(m.name);
+                        }}
                         className={`flex flex-col items-center rounded-2xl border py-3 text-xs font-black transition ${
                           payMethod === m.name
                             ? 'border-[#00E676] bg-[#00E676]/15 text-[#00E676]'
@@ -1624,8 +2208,11 @@ export default function App() {
                       <button
                         key={amt}
                         type="button"
-                        onClick={() => setDepositAmount(amt)}
-                        className={`rounded-xl border py-2.5 text-xs font-black ${
+                        onClick={() => {
+                          sfx.playTap();
+                          setDepositAmount(amt);
+                        }}
+                        className={`rounded-xl border py-2.5 text-xs font-black tabular-nums ${
                           depositAmount === amt
                             ? 'border-[#D4AF37] bg-[#D4AF37] text-black'
                             : 'border-white/10 bg-[#080C13] text-white'
@@ -1647,6 +2234,7 @@ export default function App() {
 
                 <button
                   onClick={() => {
+                    sfx.playTap();
                     if (!depositAmount || Number(depositAmount) < 100) {
                       triggerToast('Minimum deposit ₹100 hai.');
                       return;
@@ -1675,6 +2263,7 @@ export default function App() {
                   <button
                     type="button"
                     onClick={() => {
+                      sfx.playTap();
                       navigator.clipboard.writeText(upiId);
                       setCopiedUpi(true);
                       setTimeout(() => setCopiedUpi(false), 2000);
@@ -1769,11 +2358,10 @@ export default function App() {
         </div>
       )}
 
-      {/* --- REALISTIC CROREBET-STYLE REGISTRATION / LOGIN MODAL --- */}
+      {/* --- REGISTRATION / LOGIN MODAL --- */}
       {authModalOpen && (
         <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/85 p-4 backdrop-blur-sm">
           <div className="w-full max-w-md overflow-hidden rounded-3xl border border-[#D4AF37]/50 bg-[#0D1422] shadow-2xl">
-            {/* Promo Header Strip inside Auth */}
             <div className="bg-gradient-to-r from-[#192842] via-[#132924] to-[#2B200B] p-4">
               <div className="flex items-center justify-between">
                 <div className="flex items-center gap-2">
@@ -1869,11 +2457,6 @@ export default function App() {
                   />
                 </div>
 
-                <div className="flex items-center justify-between rounded-xl border border-white/10 bg-[#070B12] px-3 py-2 text-[11px]">
-                  <span className="text-gray-400">Account Currency</span>
-                  <span className="font-black text-[#00E676]">INR (₹) • India</span>
-                </div>
-
                 <button
                   type="submit"
                   className="w-full rounded-2xl bg-gradient-to-r from-[#00E676] to-emerald-500 py-3.5 text-xs font-black tracking-wide text-black shadow-lg"
@@ -1886,10 +2469,10 @@ export default function App() {
         </div>
       )}
 
-      {/* --- INTERACTIVE LIVE SUPPORT CHAT --- */}
-      <div className="fixed bottom-4 right-4 z-40">
+      {/* --- FLOATING SUPPORT CHAT --- */}
+      <div className="fixed bottom-16 right-4 z-40">
         {chatOpen ? (
-          <div className="flex h-[430px] w-[345px] max-w-[92vw] flex-col overflow-hidden rounded-3xl border border-[#D4AF37]/50 bg-[#0D1420] shadow-2xl">
+          <div className="flex h-[420px] w-[340px] max-w-[92vw] flex-col overflow-hidden rounded-3xl border border-[#D4AF37]/50 bg-[#0D1420] shadow-2xl">
             <div className="flex items-center justify-between border-b border-white/10 bg-[#141E30] px-4 py-3">
               <div>
                 <p className="text-xs font-black text-[#D4AF37]">WINZORA 24/7 VIP SUPPORT</p>
@@ -1928,10 +2511,13 @@ export default function App() {
           </div>
         ) : (
           <button
-            onClick={() => setChatOpen(true)}
-            className="flex items-center gap-2 rounded-full bg-gradient-to-r from-[#D4AF37] to-amber-500 px-4 py-3 text-xs font-black text-black shadow-2xl transition hover:scale-105"
+            onClick={() => {
+              sfx.playTap();
+              setChatOpen(true);
+            }}
+            className="flex items-center gap-2 rounded-full bg-gradient-to-r from-[#D4AF37] to-amber-500 px-4 py-2.5 text-xs font-black text-black shadow-2xl transition hover:scale-105"
           >
-            <MessageSquare className="h-5 w-5" />
+            <MessageSquare className="h-4 w-4" />
             <span>Support</span>
           </button>
         )}
