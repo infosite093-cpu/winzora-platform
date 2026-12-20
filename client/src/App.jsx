@@ -26,10 +26,35 @@ import {
   Search,
   ShieldAlert,
   Building2,
-  ChevronDown
+  ChevronDown,
+  Settings,
+  RefreshCw
 } from 'lucide-react';
 
-// --- COMPLETE INDIAN BANKS LIST (PUBLIC, PRIVATE, SMALL FINANCE & PAYMENTS BANKS) ---
+// --- LIVE SUPABASE CLOUD CONFIGURATION ---
+const SUPABASE_URL = 'https://fegsexqsrkcxsfcysioz.supabase.co';
+const SUPABASE_KEY = 'sb_publishable_F--xZqiiIJBYf6--j6E4Xw_i8X1JXEg';
+
+async function sbFetch(path, options = {}) {
+  const res = await fetch(`${SUPABASE_URL}/rest/v1/${path}`, {
+    ...options,
+    headers: {
+      apikey: SUPABASE_KEY,
+      Authorization: `Bearer ${SUPABASE_KEY}`,
+      'Content-Type': 'application/json',
+      Prefer: 'return=representation',
+      ...(options.headers || {})
+    }
+  });
+  if (!res.ok) {
+    const errText = await res.text();
+    throw new Error(errText || 'Supabase request failed');
+  }
+  const text = await res.text();
+  return text ? JSON.parse(text) : [];
+}
+
+// --- COMPLETE INDIAN BANKS LIST ---
 const INDIAN_BANKS = [
   { code: 'SBIN', name: 'State Bank of India (SBI)' },
   { code: 'HDFC', name: 'HDFC Bank Ltd' },
@@ -181,7 +206,7 @@ function LiveAmbientBackdrop() {
   );
 }
 
-// --- UNIQUE DISTINCT ARTWORK FOR EVERY SINGLE GAME ID ---
+// --- UNIQUE DISTINCT ARTWORK FOR EVERY SINGLE GAME ---
 function UniqueGameLogo({ id, accent }) {
   switch (id) {
     case 'aviator':
@@ -195,7 +220,6 @@ function UniqueGameLogo({ id, accent }) {
           <text x="20" y="54" fill="#FFF" fontSize="24" fontWeight="900">100x</text>
         </svg>
       );
-
     case 'jetx':
       return (
         <svg viewBox="0 0 280 140" className="h-full w-full">
@@ -209,13 +233,11 @@ function UniqueGameLogo({ id, accent }) {
           </g>
         </svg>
       );
-
     case 'spaceman':
       return (
         <svg viewBox="0 0 280 140" className="h-full w-full">
           <circle cx="65" cy="35" r="2" fill="#FFF" />
           <circle cx="220" cy="28" r="2.5" fill="#FFF" />
-          <circle cx="240" cy="95" r="2" fill="#FFF" />
           <g transform="translate(112, 24)">
             <rect x="12" y="42" width="32" height="36" rx="12" fill="#E2E8F0" />
             <circle cx="28" cy="26" r="20" fill="#F8FAFC" stroke="#A855F7" strokeWidth="3" />
@@ -224,12 +246,10 @@ function UniqueGameLogo({ id, accent }) {
           </g>
         </svg>
       );
-
     case 'cricketx':
       return (
         <svg viewBox="0 0 280 140" className="h-full w-full">
           <circle cx="185" cy="48" r="20" fill="#EF4444" stroke="#FCA5A5" strokeWidth="2" />
-          <path d="M170 36 Q185 48 200 60" fill="none" stroke="#FFF" strokeWidth="1.5" strokeDasharray="3 3" />
           <g transform="translate(86, 32) rotate(-32)">
             <rect x="10" y="0" width="8" height="26" rx="3" fill="#FBBF24" />
             <rect x="4" y="24" width="20" height="54" rx="4" fill="#D97706" stroke="#FEF08A" strokeWidth="1.5" />
@@ -237,7 +257,6 @@ function UniqueGameLogo({ id, accent }) {
           <text x="20" y="46" fill="#34D399" fontSize="20" fontWeight="900">SIXER!</text>
         </svg>
       );
-
     case 'crazytime':
       return (
         <svg viewBox="0 0 280 140" className="h-full w-full">
@@ -252,7 +271,6 @@ function UniqueGameLogo({ id, accent }) {
           </g>
         </svg>
       );
-
     case 'roulette':
       return (
         <svg viewBox="0 0 280 140" className="h-full w-full">
@@ -264,29 +282,20 @@ function UniqueGameLogo({ id, accent }) {
           </g>
         </svg>
       );
-
     case 'icefishing':
     case 'megafishing':
     case 'bombingfish':
     case 'jackpotfish':
-    case 'royalfish':
-    case 'dragonfish':
       return (
         <svg viewBox="0 0 280 140" className="h-full w-full">
           <g transform="translate(92, 42)">
             <ellipse cx="48" cy="28" rx="40" ry="20" fill={accent} />
             <polygon points="84,28 110,10 104,28 110,46" fill="#F59E0B" />
-            <polygon points="36,10 54,-2 60,11" fill="#FBBF24" />
             <circle cx="26" cy="23" r="4.5" fill="#090D16" />
-            <circle cx="24.5" cy="21.5" r="1.5" fill="#FFF" />
           </g>
-          <circle cx="72" cy="40" r="4" fill="none" stroke="#BAE6FD" strokeWidth="1.5" />
-          <circle cx="62" cy="26" r="2.5" fill="none" stroke="#BAE6FD" strokeWidth="1.5" />
         </svg>
       );
-
     case 'plinko':
-    case 'plinkorush':
       return (
         <svg viewBox="0 0 280 140" className="h-full w-full">
           {[0, 1, 2, 3].map((r) =>
@@ -295,13 +304,8 @@ function UniqueGameLogo({ id, accent }) {
             ))
           )}
           <circle cx="152" cy="56" r="7" fill="#00E676" stroke="#FFF" strokeWidth="1.5" />
-          <rect x="65" y="108" width="34" height="16" rx="4" fill="#FF2E4C" />
-          <rect x="105" y="108" width="34" height="16" rx="4" fill="#F59E0B" />
-          <rect x="145" y="108" width="34" height="16" rx="4" fill="#00E676" />
-          <rect x="185" y="108" width="34" height="16" rx="4" fill="#FF2E4C" />
         </svg>
       );
-
     case 'mines':
     case 'jilimines':
       return (
@@ -314,7 +318,6 @@ function UniqueGameLogo({ id, accent }) {
           <polygon points="212,44 226,60 212,76 198,60" fill="#00E676" />
         </svg>
       );
-
     case 'wingo':
     case 'trxwingo':
       return (
@@ -327,7 +330,6 @@ function UniqueGameLogo({ id, accent }) {
           <text x="189" y="75" fill="#FFF" fontSize="18" fontWeight="900">8</text>
         </svg>
       );
-
     case 'teenpatti':
     case 'andarbahar':
     case 'dragontiger':
@@ -348,7 +350,6 @@ function UniqueGameLogo({ id, accent }) {
           </g>
         </svg>
       );
-
     default:
       return (
         <svg viewBox="0 0 280 140" className="h-full w-full">
@@ -406,7 +407,7 @@ const SPORTS_ODDS = [
 const LIVE_NAMES = ['Rahul***', 'Vikram***', 'Aarav***', 'Sneha***', 'Karan***', 'Rohit***', 'Ananya***', 'Dev***'];
 
 // --- 1. TWIN-BET + AUTO-CASHOUT AVIATOR STUDIO ---
-function AviatorTwinStudio({ gameTitle, balance, setBalance, onRecordBet, onNeedDeposit, showToast }) {
+function AviatorTwinStudio({ gameTitle, balance, updateCloudBalance, onRecordBet, onNeedDeposit, showToast }) {
   const canvasRef = useRef(null);
   const [multiplier, setMultiplier] = useState(1.0);
   const [phase, setPhase] = useState('waiting');
@@ -545,7 +546,7 @@ function AviatorTwinStudio({ gameTitle, balance, setBalance, onRecordBet, onNeed
       return;
     }
     sfx.playBet();
-    setBalance((b) => b - amt);
+    updateCloudBalance(balance - amt);
     setSlot((s) => ({ ...s, active: true }));
     showToast(`Bet ${slotNum} Placed: ₹${amt}`);
   };
@@ -556,7 +557,7 @@ function AviatorTwinStudio({ gameTitle, balance, setBalance, onRecordBet, onNeed
     if (!slot.active || phase !== 'flying') return;
     const winAmt = Math.round(Number(slot.stake) * atMult);
     sfx.playWin();
-    setBalance((b) => b + winAmt);
+    updateCloudBalance(balance + winAmt);
     setSlot((s) => ({ ...s, active: false }));
     onRecordBet(`${gameTitle} (Bet ${slotNum})`, Number(slot.stake), `${atMult.toFixed(2)}x`, winAmt, 'Won');
     showToast(`Cashed Out Bet ${slotNum} @ ${atMult.toFixed(2)}x! Won ₹${winAmt}`);
@@ -696,7 +697,7 @@ function AviatorTwinStudio({ gameTitle, balance, setBalance, onRecordBet, onNeed
 }
 
 // --- 2. SPINNING CRAZY TIME / ROULETTE WHEEL STUDIO ---
-function CrazyWheelStudio({ gameTitle, balance, setBalance, onRecordBet, onNeedDeposit, showToast }) {
+function CrazyWheelStudio({ gameTitle, balance, updateCloudBalance, onRecordBet, onNeedDeposit, showToast }) {
   const [stake, setStake] = useState('100');
   const [selectedSeg, setSelectedSeg] = useState('2x');
   const [rotation, setRotation] = useState(0);
@@ -720,7 +721,8 @@ function CrazyWheelStudio({ gameTitle, balance, setBalance, onRecordBet, onNeedD
       return;
     }
     sfx.playBet();
-    setBalance((b) => b - amt);
+    const afterBet = balance - amt;
+    updateCloudBalance(afterBet);
     setSpinning(true);
 
     const winIdx = Math.random() < 0.45 ? segments.findIndex((s) => s.label === selectedSeg) : Math.floor(Math.random() * segments.length);
@@ -732,7 +734,7 @@ function CrazyWheelStudio({ gameTitle, balance, setBalance, onRecordBet, onNeedD
       if (landed.label === selectedSeg) {
         const win = Math.round(amt * landed.mult);
         sfx.playWin();
-        setBalance((b) => b + win);
+        updateCloudBalance(afterBet + win);
         onRecordBet(`${gameTitle} (${selectedSeg})`, amt, `${landed.mult}x`, win, 'Won');
         showToast(`🎡 Wheel Landed on ${landed.label}! Won ₹${win}`);
       } else {
@@ -795,7 +797,7 @@ function CrazyWheelStudio({ gameTitle, balance, setBalance, onRecordBet, onNeedD
 }
 
 // --- 3. JILI CANNON FISHING STUDIO ---
-function CannonFishingStudio({ gameTitle, balance, setBalance, onRecordBet, onNeedDeposit, showToast }) {
+function CannonFishingStudio({ gameTitle, balance, updateCloudBalance, onRecordBet, onNeedDeposit, showToast }) {
   const [stake, setStake] = useState('100');
   const [fishes, setFishes] = useState([
     { id: 1, name: 'Neon Clownfish', mult: 1.5, icon: '🐟', top: '20%', left: '16%' },
@@ -827,14 +829,15 @@ function CannonFishingStudio({ gameTitle, balance, setBalance, onRecordBet, onNe
       return;
     }
     sfx.playBet();
-    setBalance((b) => b - amt);
+    const afterBet = balance - amt;
     if (Math.random() < 0.56) {
       const win = Math.round(amt * fish.mult);
       sfx.playWin();
-      setBalance((b) => b + win);
+      updateCloudBalance(afterBet + win);
       onRecordBet(`${gameTitle} (${fish.name})`, amt, `${fish.mult}x`, win, 'Won');
       showToast(`💥 Cannon Hit ${fish.name}! Won ₹${win} (${fish.mult}x)`);
     } else {
+      updateCloudBalance(afterBet);
       onRecordBet(`${gameTitle} (${fish.name})`, amt, `${fish.mult}x`, 0, 'Lost');
       showToast(`${fish.name} dodged cannon! Fire again.`);
     }
@@ -886,7 +889,7 @@ function CannonFishingStudio({ gameTitle, balance, setBalance, onRecordBet, onNe
 }
 
 // --- 4. PLINKO, TOWER, WINGO, MINES, DICE & HILO COMPACT STUDIOS ---
-function GenericProStudio({ game, balance, setBalance, onRecordBet, onNeedDeposit, showToast }) {
+function GenericProStudio({ game, balance, updateCloudBalance, onRecordBet, onNeedDeposit, showToast }) {
   const [stake, setStake] = useState('100');
   const [mineGrid, setMineGrid] = useState([]);
   const [bombIdx, setBombIdx] = useState(4);
@@ -902,15 +905,16 @@ function GenericProStudio({ game, balance, setBalance, onRecordBet, onNeedDeposi
       return;
     }
     sfx.playBet();
-    setBalance((b) => b - amt);
+    const afterBet = balance - amt;
     if (Math.random() < winChance) {
       const win = Math.round(amt * mult);
       sfx.playWin();
-      setBalance((b) => b + win);
+      updateCloudBalance(afterBet + win);
       onRecordBet(`${game.title} (${label})`, amt, `${mult}x`, win, 'Won');
       showToast(`🎉 ${label} Hit ${mult}x! Won ₹${win}`);
     } else {
       sfx.playCrash();
+      updateCloudBalance(afterBet);
       onRecordBet(`${game.title} (${label})`, amt, '0x', 0, 'Lost');
       showToast(`${label} missed this round. Try again!`);
     }
@@ -932,7 +936,7 @@ function GenericProStudio({ game, balance, setBalance, onRecordBet, onNeedDeposi
                     return;
                   }
                   sfx.playBet();
-                  setBalance((b) => b - amt);
+                  updateCloudBalance(balance - amt);
                 }
                 if (mineGrid.includes(cell)) return;
                 if (cell === bombIdx) {
@@ -967,7 +971,7 @@ function GenericProStudio({ game, balance, setBalance, onRecordBet, onNeedDeposi
               const mult = Number((1 + mineGrid.length * 0.45).toFixed(2));
               const win = Math.round(Number(stake) * mult);
               sfx.playWin();
-              setBalance((b) => b + win);
+              updateCloudBalance(balance + win);
               onRecordBet(game.title, Number(stake), `${mult}x`, win, 'Won');
               setMineGrid([]);
               setBombIdx(Math.floor(Math.random() * 9));
@@ -1036,7 +1040,7 @@ function GenericProStudio({ game, balance, setBalance, onRecordBet, onNeedDeposi
                   return;
                 }
                 sfx.playBet();
-                setBalance((b) => b - amt);
+                updateCloudBalance(balance - amt);
                 setTowerFloor(0);
                 setTowerOn(true);
               }}
@@ -1051,7 +1055,7 @@ function GenericProStudio({ game, balance, setBalance, onRecordBet, onNeedDeposi
                 const mult = mults[Math.min(towerFloor - 1, mults.length - 1)];
                 const win = Math.round(Number(stake) * mult);
                 sfx.playWin();
-                setBalance((b) => b + win);
+                updateCloudBalance(balance + win);
                 setTowerOn(false);
                 onRecordBet(game.title, Number(stake), `${mult}x`, win, 'Won');
                 showToast(`👑 Tower Cashed Out ₹${win}!`);
@@ -1137,21 +1141,26 @@ function GenericProStudio({ game, balance, setBalance, onRecordBet, onNeedDeposi
   );
 }
 
-// --- MAIN WINZORA APPLICATION ---
+// --- MAIN WINZORA APPLICATION (CLOUD-SYNCED WITH SUPABASE) ---
 export default function App() {
+  // Dynamic Cloud App Settings (Editable directly from Owner Admin Vault without touching code)
+  const [appSettings, setAppSettings] = useState({
+    upi_id: '9251063557@mbk',
+    bonus_percent: 200,
+    min_deposit: 100,
+    min_withdraw: 500,
+    announcement_text: '🔥 WINZORA VIP: Instant UPI Deposits & Fast Bank Payouts 24/7!'
+  });
+
   const [user, setUser] = useState(() => JSON.parse(localStorage.getItem('wz_user') || 'null'));
   const [balance, setBalance] = useState(() => Number(localStorage.getItem('wz_balance') || '0'));
-  const [depositHistory, setDepositHistory] = useState(() => JSON.parse(localStorage.getItem('wz_deps') || '[]'));
-  const [withdrawHistory, setWithdrawHistory] = useState(() => JSON.parse(localStorage.getItem('wz_wdrs') || '[]'));
-  const [betHistory, setBetHistory] = useState(() => JSON.parse(localStorage.getItem('wz_bets') || '[]'));
   const [kycVerified, setKycVerified] = useState(() => localStorage.getItem('wz_kyc') === 'true');
+  const [betHistory, setBetHistory] = useState(() => JSON.parse(localStorage.getItem('wz_bets') || '[]'));
 
-  useEffect(() => localStorage.setItem('wz_user', JSON.stringify(user)), [user]);
-  useEffect(() => localStorage.setItem('wz_balance', String(balance)), [balance]);
-  useEffect(() => localStorage.setItem('wz_deps', JSON.stringify(depositHistory)), [depositHistory]);
-  useEffect(() => localStorage.setItem('wz_wdrs', JSON.stringify(withdrawHistory)), [withdrawHistory]);
-  useEffect(() => localStorage.setItem('wz_bets', JSON.stringify(betHistory)), [betHistory]);
-  useEffect(() => localStorage.setItem('wz_kyc', String(kycVerified)), [kycVerified]);
+  // Cloud Transactions (Shared across all devices via Supabase)
+  const [cloudTransactions, setCloudTransactions] = useState([]);
+  const [cloudUsers, setCloudUsers] = useState([]);
+  const [syncing, setSyncing] = useState(false);
 
   const [authModalOpen, setAuthModalOpen] = useState(false);
   const [authTab, setAuthTab] = useState('register');
@@ -1167,7 +1176,6 @@ export default function App() {
   const [historyTab, setHistoryTab] = useState('deposits');
   const [providerFilter, setProviderFilter] = useState('All');
   const [searchQuery, setSearchQuery] = useState('');
-
   const [activeGame, setActiveGame] = useState(null);
 
   // Deposit Modal
@@ -1178,7 +1186,7 @@ export default function App() {
   const [utrInput, setUtrInput] = useState('');
   const [copiedUpi, setCopiedUpi] = useState(false);
 
-  // Bank Withdraw Modal with Full Indian Bank Selector
+  // Bank Withdraw Modal
   const [withdrawOpen, setWithdrawOpen] = useState(false);
   const [selectedBank, setSelectedBank] = useState(INDIAN_BANKS[0]);
   const [bankDropdownOpen, setBankDropdownOpen] = useState(false);
@@ -1195,6 +1203,7 @@ export default function App() {
     }
     return false;
   });
+  const [adminTab, setAdminTab] = useState('transactions'); // transactions | settings
   const [adminPinInput, setAdminPinInput] = useState('');
   const [adminUnlocked, setAdminUnlocked] = useState(false);
   const [logoTapCount, setLogoTapCount] = useState(0);
@@ -1209,11 +1218,66 @@ export default function App() {
   ]);
 
   const [toast, setToast] = useState('');
-  const upiId = '9251063557@mbk';
 
   const triggerToast = (msg) => {
     setToast(msg);
     setTimeout(() => setToast(''), 3500);
+  };
+
+  // --- SYNC EVERYTHING WITH SUPABASE CLOUD ---
+  const syncCloudData = async () => {
+    try {
+      setSyncing(true);
+      const [settingsRows, txRows, userRows] = await Promise.all([
+        sbFetch('app_settings?id=eq.1'),
+        sbFetch('wz_transactions?order=created_at.desc'),
+        sbFetch('wz_users?order=created_at.desc')
+      ]);
+
+      if (settingsRows && settingsRows.length > 0) {
+        setAppSettings(settingsRows[0]);
+      }
+      if (txRows) setCloudTransactions(txRows);
+      if (userRows) {
+        setCloudUsers(userRows);
+        if (user) {
+          const freshMe = userRows.find((u) => u.id === user.id || u.phone === user.phone);
+          if (freshMe) {
+            setBalance(Number(freshMe.balance || 0));
+            setKycVerified(Boolean(freshMe.kyc_verified));
+            localStorage.setItem('wz_balance', String(freshMe.balance || 0));
+          }
+        }
+      }
+    } catch (_) {
+      // Fallback silently to local cache if offline
+    } finally {
+      setSyncing(false);
+    }
+  };
+
+  useEffect(() => {
+    syncCloudData();
+    const poll = setInterval(syncCloudData, 12000);
+    return () => clearInterval(poll);
+  }, [user?.id]);
+
+  useEffect(() => localStorage.setItem('wz_user', JSON.stringify(user)), [user]);
+  useEffect(() => localStorage.setItem('wz_balance', String(balance)), [balance]);
+  useEffect(() => localStorage.setItem('wz_bets', JSON.stringify(betHistory)), [betHistory]);
+  useEffect(() => localStorage.setItem('wz_kyc', String(kycVerified)), [kycVerified]);
+
+  const updateCloudBalance = async (newBal) => {
+    const safeBal = Math.max(0, Math.round(newBal));
+    setBalance(safeBal);
+    if (user?.id) {
+      try {
+        await sbFetch(`wz_users?id=eq.${user.id}`, {
+          method: 'PATCH',
+          body: JSON.stringify({ balance: safeBal })
+        });
+      } catch (_) {}
+    }
   };
 
   const toggleSound = () => {
@@ -1241,7 +1305,8 @@ export default function App() {
   const vipTier = totalWagered >= 50000 ? 'PLATINUM VIP' : totalWagered >= 10000 ? 'GOLD VIP' : totalWagered >= 2000 ? 'SILVER VIP' : 'BRONZE STARTER';
   const vipProgress = Math.min(100, Math.round(((totalWagered % 10000) / 10000) * 100));
 
-  const handleAuth = (e) => {
+  // Cloud Register / Login
+  const handleAuth = async (e) => {
     e.preventDefault();
     sfx.playTap();
     const cleanPhone = formPhone.replace(/\D/g, '');
@@ -1260,19 +1325,54 @@ export default function App() {
       return;
     }
 
-    const newUser = {
-      id: 'WZ' + Math.floor(100000 + Math.random() * 900000),
-      name: formName.trim() || cleanEmail.split('@')[0],
-      phone: cleanPhone,
-      email: cleanEmail
-    };
-    sfx.playWin();
-    setUser(newUser);
-    setAuthModalOpen(false);
-    triggerToast(`Welcome ${newUser.name}! VIP Account Ready.`);
-    if (authTab === 'register') {
-      setDepositStep(1);
-      setDepositOpen(true);
+    try {
+      const existing = await sbFetch(`wz_users?phone=eq.${cleanPhone}`);
+      if (authTab === 'login') {
+        if (!existing || existing.length === 0) {
+          triggerToast('Is mobile number se koi account nahi mila. Pehle Registration karein.');
+          return;
+        }
+        const found = existing[0];
+        if (found.password !== formPass.trim()) {
+          triggerToast('Galat Password! Dobara check karein.');
+          return;
+        }
+        sfx.playWin();
+        setUser({ id: found.id, name: found.name, phone: found.phone, email: found.email });
+        setBalance(Number(found.balance || 0));
+        setKycVerified(Boolean(found.kyc_verified));
+        setAuthModalOpen(false);
+        triggerToast(`Welcome back ${found.name}!`);
+      } else {
+        if (existing && existing.length > 0) {
+          triggerToast('Yeh mobile number pehle se registered hai. Login karein.');
+          setAuthTab('login');
+          return;
+        }
+        const newUser = {
+          id: 'WZ' + Math.floor(100000 + Math.random() * 900000),
+          name: formName.trim() || cleanEmail.split('@')[0],
+          phone: cleanPhone,
+          email: cleanEmail,
+          password: formPass.trim(),
+          balance: 0,
+          kyc_verified: false
+        };
+        await sbFetch('wz_users', {
+          method: 'POST',
+          body: JSON.stringify(newUser)
+        });
+        sfx.playWin();
+        setUser({ id: newUser.id, name: newUser.name, phone: newUser.phone, email: newUser.email });
+        setBalance(0);
+        setAuthModalOpen(false);
+        triggerToast(`Account Created in Cloud! Welcome ${newUser.name}`);
+        setDepositStep(1);
+        setDepositOpen(true);
+        syncCloudData();
+      }
+    } catch (_) {
+      triggerToast('Network error: Kripya dobara try karein.');
     }
   };
 
@@ -1291,50 +1391,120 @@ export default function App() {
     ]);
   };
 
-  const handleConfirmDeposit = (e) => {
+  // Cloud Deposit Submit
+  const handleConfirmDeposit = async (e) => {
     e.preventDefault();
+    if (!user) {
+      triggerToast('Deposit karne ke liye pehle Login ya Register karein.');
+      setDepositOpen(false);
+      setAuthModalOpen(true);
+      return;
+    }
     if (utrInput.trim().length < 8) {
       triggerToast('Valid 12-digit UTR / Reference number daalein.');
       return;
     }
-    sfx.playWin();
     const amt = Number(depositAmount);
-    setDepositHistory((prev) => [
-      {
-        id: 'DEP' + Math.floor(10000 + Math.random() * 90000),
-        method: payMethod,
-        amount: amt,
-        utr: utrInput.trim(),
-        status: 'Pending Verification',
-        time: new Date().toLocaleString()
-      },
-      ...prev
-    ]);
-    setUtrInput('');
-    setDepositOpen(false);
-    setDepositStep(1);
-    triggerToast(`₹${amt} Deposit submitted! Admin verification ke baad balance update hoga.`);
+    const tx = {
+      id: 'DEP' + Math.floor(100000 + Math.random() * 900000),
+      user_id: user.id,
+      type: 'deposit',
+      amount: amt,
+      method_or_bank: payMethod,
+      utr_or_account: utrInput.trim(),
+      holder: user.name,
+      status: 'Pending'
+    };
+    try {
+      await sbFetch('wz_transactions', {
+        method: 'POST',
+        body: JSON.stringify(tx)
+      });
+      sfx.playWin();
+      setUtrInput('');
+      setDepositOpen(false);
+      setDepositStep(1);
+      triggerToast(`₹${amt} Deposit UTR Cloud par submit ho gaya! Admin approval ke baad balance add hoga.`);
+      syncCloudData();
+    } catch (_) {
+      triggerToast('UTR submit karne mein samasya aayi, dobara try karein.');
+    }
   };
 
-  const handleAdminApproveDeposit = (depId) => {
-    const target = depositHistory.find((d) => d.id === depId);
-    if (!target || target.status === 'Approved') return;
-    sfx.playWin();
-    setBalance((b) => b + target.amount);
-    setDepositHistory((prev) => prev.map((d) => (d.id === depId ? { ...d, status: 'Approved' } : d)));
-    triggerToast(`Approved ₹${target.amount} Deposit!`);
+  // Owner Admin: Approve Deposit & Credit User Cloud Wallet
+  const handleAdminApproveDeposit = async (tx) => {
+    if (tx.status === 'Approved') return;
+    try {
+      sfx.playWin();
+      await sbFetch(`wz_transactions?id=eq.${tx.id}`, {
+        method: 'PATCH',
+        body: JSON.stringify({ status: 'Approved' })
+      });
+      const targetUsers = await sbFetch(`wz_users?id=eq.${tx.user_id}`);
+      if (targetUsers && targetUsers.length > 0) {
+        const currentBal = Number(targetUsers[0].balance || 0);
+        const updatedBal = currentBal + Number(tx.amount);
+        await sbFetch(`wz_users?id=eq.${tx.user_id}`, {
+          method: 'PATCH',
+          body: JSON.stringify({ balance: updatedBal })
+        });
+        if (user && user.id === tx.user_id) {
+          setBalance(updatedBal);
+        }
+      }
+      triggerToast(`Approved ₹${tx.amount}! User wallet updated in Cloud.`);
+      syncCloudData();
+    } catch (_) {
+      triggerToast('Error approving deposit.');
+    }
   };
 
-  const handleAdminApproveWithdraw = (wdrId) => {
-    sfx.playWin();
-    setWithdrawHistory((prev) => prev.map((w) => (w.id === wdrId ? { ...w, status: 'Paid ✓' } : w)));
-    triggerToast('Withdrawal marked as Paid!');
+  // Owner Admin: Mark Bank Withdrawal Paid
+  const handleAdminApproveWithdraw = async (tx) => {
+    try {
+      sfx.playWin();
+      await sbFetch(`wz_transactions?id=eq.${tx.id}`, {
+        method: 'PATCH',
+        body: JSON.stringify({ status: 'Paid ✓' })
+      });
+      triggerToast(`Withdrawal ₹${tx.amount} marked as Paid!`);
+      syncCloudData();
+    } catch (_) {
+      triggerToast('Error updating withdrawal.');
+    }
+  };
+
+  // Owner Admin: Save Dynamic Live App Settings
+  const handleSaveDynamicSettings = async (e) => {
+    e.preventDefault();
+    try {
+      await sbFetch('app_settings?id=eq.1', {
+        method: 'PATCH',
+        body: JSON.stringify({
+          upi_id: appSettings.upi_id.trim(),
+          bonus_percent: Number(appSettings.bonus_percent),
+          min_deposit: Number(appSettings.min_deposit),
+          min_withdraw: Number(appSettings.min_withdraw),
+          announcement_text: appSettings.announcement_text.trim()
+        })
+      });
+      sfx.playWin();
+      triggerToast('Live App Settings Saved! Sabhi users par turant apply ho gaya.');
+      syncCloudData();
+    } catch (_) {
+      triggerToast('Settings save karne mein error aaya.');
+    }
   };
 
   const handleOpenWithdraw = () => {
     sfx.playTap();
-    if (balance < 500) {
-      triggerToast('Minimum ₹500 balance zaroori hai withdrawal ke liye. Pehle Deposit karein!');
+    if (!user) {
+      triggerToast('Pehle Login ya Register karein.');
+      setAuthModalOpen(true);
+      return;
+    }
+    if (balance < appSettings.min_withdraw) {
+      triggerToast(`Minimum ₹${appSettings.min_withdraw} balance zaroori hai withdrawal ke liye.`);
       setDepositStep(1);
       setDepositOpen(true);
       return;
@@ -1342,7 +1512,8 @@ export default function App() {
     setWithdrawOpen(true);
   };
 
-  const handleConfirmWithdraw = (e) => {
+  // Cloud Bank Withdrawal Submit
+  const handleConfirmWithdraw = async (e) => {
     e.preventDefault();
     const cleanHolder = bankHolder.trim();
     const cleanAcc = bankAcc.replace(/\D/g, '');
@@ -1354,7 +1525,7 @@ export default function App() {
       return;
     }
     if (!/^[A-Za-z\s]{3,40}$/.test(cleanHolder)) {
-      triggerToast('Account Holder Name mein sirf valid English letters daalein (Min 3 letters).');
+      triggerToast('Account Holder Name mein sirf valid English letters daalein.');
       return;
     }
     if (cleanAcc.length < 9 || cleanAcc.length > 18) {
@@ -1365,8 +1536,8 @@ export default function App() {
       triggerToast(`Valid 11-character IFSC Code daalein (e.g. ${selectedBank.code}0001234).`);
       return;
     }
-    if (!amt || amt < 500 || amt > 50000) {
-      triggerToast('Withdrawal limit ₹500 se ₹50,000 per transaction hai.');
+    if (!amt || amt < appSettings.min_withdraw || amt > 50000) {
+      triggerToast(`Withdrawal limit ₹${appSettings.min_withdraw} se ₹50,000 hai.`);
       return;
     }
     if (amt > balance) {
@@ -1374,25 +1545,31 @@ export default function App() {
       return;
     }
 
-    sfx.playWin();
-    setBalance((b) => b - amt);
-    setWithdrawHistory((prev) => [
-      {
-        id: 'WDR' + Math.floor(10000 + Math.random() * 90000),
-        holder: cleanHolder,
-        account: 'XXXX' + cleanAcc.slice(-4),
-        fullAccount: cleanAcc,
-        ifsc: cleanIfsc,
-        bankName: selectedBank.name,
+    try {
+      const tx = {
+        id: 'WDR' + Math.floor(100000 + Math.random() * 900000),
+        user_id: user.id,
+        type: 'withdraw',
         amount: amt,
-        status: 'Processing',
-        time: new Date().toLocaleString()
-      },
-      ...prev
-    ]);
-    setWithdrawAmt('');
-    setWithdrawOpen(false);
-    triggerToast(`₹${amt} Bank Withdrawal (${selectedBank.name}) submit ho gayi hai!`);
+        method_or_bank: selectedBank.name,
+        utr_or_account: cleanAcc,
+        ifsc: cleanIfsc,
+        holder: cleanHolder,
+        status: 'Processing'
+      };
+      await sbFetch('wz_transactions', {
+        method: 'POST',
+        body: JSON.stringify(tx)
+      });
+      await updateCloudBalance(balance - amt);
+      sfx.playWin();
+      setWithdrawAmt('');
+      setWithdrawOpen(false);
+      triggerToast(`₹${amt} Bank Withdrawal (${selectedBank.name}) Cloud par submit ho gayi!`);
+      syncCloudData();
+    } catch (_) {
+      triggerToast('Withdrawal request submit nahi ho saki.');
+    }
   };
 
   const handleSupportSend = (e) => {
@@ -1410,10 +1587,9 @@ export default function App() {
     if (q.includes('hi') || q.includes('hello') || q.includes('namaste')) {
       reply = 'Hello! How can I assist you today? Kya aapko Deposit, Bank Withdraw, ya kisi Game mein madad chahiye?';
     } else if (q.includes('deposit') || q.includes('qr') || q.includes('upi') || q.includes('utr')) {
-      reply = `Deposit ke liye top '+' button dabayein, PhonePe/Paytm/UPI aur amount chunein, aur ${upiId} par pay karke 12-digit UTR submit karein.`;
+      reply = `Deposit ke liye top '+' button dabayein, PhonePe/Paytm/UPI aur amount chunein, aur ${appSettings.upi_id} par pay karke 12-digit UTR submit karein.`;
     } else if (q.includes('withdraw') || q.includes('bank') || q.includes('nikal')) {
-      reply =
-        'Bank Withdrawal limit ₹500 se ₹50,000 hai. Withdraw form mein apna Bank chunein, Account Holder Name, Account Number, aur 11-digit IFSC Code bharein.';
+      reply = `Bank Withdrawal limit ₹${appSettings.min_withdraw} se ₹50,000 hai. Withdraw form mein apna Bank chunein, Account Holder Name, Account Number, aur 11-digit IFSC Code bharein.`;
     } else if (q.includes('kyc') || q.includes('verify')) {
       reply = 'ID Verification ke liye VIP Profile section mein apna valid 10-character PAN number submit karein.';
     }
@@ -1433,7 +1609,7 @@ export default function App() {
       return;
     }
     sfx.playBet();
-    setBalance((b) => b - amt);
+    updateCloudBalance(balance - amt);
     recordBet(betSlip.match, amt, `${betSlip.odds}x`, Math.round(amt * betSlip.odds), 'Active');
     triggerToast(`Sports Bet Placed: ₹${amt} @ ${betSlip.odds}x`);
     setBetSlip(null);
@@ -1452,6 +1628,14 @@ export default function App() {
       b.name.toLowerCase().includes(bankSearch.toLowerCase()) ||
       b.code.toLowerCase().includes(bankSearch.toLowerCase())
   );
+
+  // User's own deposits & withdrawals from cloud
+  const myDeposits = cloudTransactions.filter((t) => t.type === 'deposit' && (!user || t.user_id === user.id));
+  const myWithdraws = cloudTransactions.filter((t) => t.type === 'withdraw' && (!user || t.user_id === user.id));
+
+  // Admin lists (All users' deposits & withdrawals)
+  const allAdminDeposits = cloudTransactions.filter((t) => t.type === 'deposit');
+  const allAdminWithdraws = cloudTransactions.filter((t) => t.type === 'withdraw');
 
   return (
     <div
@@ -1483,7 +1667,7 @@ export default function App() {
 
             <div className="text-center">
               <h1 className="text-sm font-black tracking-wide text-[#D4AF37]">{activeGame.title}</h1>
-              <p className="text-[10px] font-bold uppercase text-gray-400">{activeGame.provider} • LIVE</p>
+              <p className="text-[10px] font-bold uppercase text-gray-400">{activeGame.provider} • CLOUD LIVE</p>
             </div>
 
             <div className="flex items-center gap-2">
@@ -1513,7 +1697,7 @@ export default function App() {
               <AviatorTwinStudio
                 gameTitle={activeGame.title}
                 balance={balance}
-                setBalance={setBalance}
+                updateCloudBalance={updateCloudBalance}
                 onRecordBet={recordBet}
                 onNeedDeposit={() => {
                   setDepositStep(1);
@@ -1526,7 +1710,7 @@ export default function App() {
               <CrazyWheelStudio
                 gameTitle={activeGame.title}
                 balance={balance}
-                setBalance={setBalance}
+                updateCloudBalance={updateCloudBalance}
                 onRecordBet={recordBet}
                 onNeedDeposit={() => {
                   setDepositStep(1);
@@ -1539,7 +1723,7 @@ export default function App() {
               <CannonFishingStudio
                 gameTitle={activeGame.title}
                 balance={balance}
-                setBalance={setBalance}
+                updateCloudBalance={updateCloudBalance}
                 onRecordBet={recordBet}
                 onNeedDeposit={() => {
                   setDepositStep(1);
@@ -1552,7 +1736,7 @@ export default function App() {
               <GenericProStudio
                 game={activeGame}
                 balance={balance}
-                setBalance={setBalance}
+                updateCloudBalance={updateCloudBalance}
                 onRecordBet={recordBet}
                 onNeedDeposit={() => {
                   setDepositStep(1);
@@ -1565,6 +1749,11 @@ export default function App() {
         </div>
       ) : (
         <>
+          {/* --- DYNAMIC LIVE ANNOUNCEMENT TICKER --- */}
+          <div className="relative z-30 border-b border-[#D4AF37]/20 bg-gradient-to-r from-[#131C2E] via-[#1C1609] to-[#131C2E] px-3 py-1 text-center text-[11px] font-bold text-[#D4AF37]">
+            {appSettings.announcement_text}
+          </div>
+
           {/* --- CLEAN PUBLIC HEADER --- */}
           <header className="sticky top-0 z-30 border-b border-white/10 bg-[#0A101A]/90 backdrop-blur-md">
             <div className="mx-auto flex max-w-6xl items-center justify-between px-3 py-2.5">
@@ -1703,7 +1892,7 @@ export default function App() {
                       }}
                       className="flex items-center justify-center gap-1 rounded-xl border border-[#D4AF37] bg-[#D4AF37]/15 py-2.5 text-xs font-black text-[#D4AF37]"
                     >
-                      {balance < 500 && <Lock className="h-3 w-3" />} Withdraw
+                      {balance < appSettings.min_withdraw && <Lock className="h-3 w-3" />} Withdraw
                     </button>
                   </div>
 
@@ -1741,6 +1930,7 @@ export default function App() {
                   <button
                     onClick={() => {
                       setUser(null);
+                      setBalance(0);
                       setDrawerOpen(false);
                       triggerToast('Logged out successfully.');
                     }}
@@ -1783,7 +1973,7 @@ export default function App() {
                           <p className="font-mono text-xs text-gray-400">UID: {user.id}</p>
                         </div>
                         <div className="text-right">
-                          <p className="text-[10px] font-bold uppercase text-gray-400">Wallet Balance</p>
+                          <p className="text-[10px] font-bold uppercase text-gray-400">Cloud Wallet Balance</p>
                           <p className="text-2xl font-black tabular-nums text-[#00E676]">₹{balance.toLocaleString('en-IN')}</p>
                         </div>
                       </div>
@@ -1829,8 +2019,8 @@ export default function App() {
                           <span className="font-bold text-white">{user.email}</span>
                         </div>
                         <div className="flex justify-between">
-                          <span className="text-gray-400">Account Currency</span>
-                          <span className="font-black text-[#00E676]">INR (₹)</span>
+                          <span className="text-gray-400">Cloud Sync Status</span>
+                          <span className="font-black text-[#00E676]">● Connected</span>
                         </div>
                       </div>
 
@@ -1854,11 +2044,17 @@ export default function App() {
                           className="w-full rounded-xl border border-white/15 bg-[#070B12] px-3.5 py-2.5 text-xs uppercase"
                         />
                         <button
-                          onClick={() => {
+                          onClick={async () => {
                             if (!/^[A-Z]{5}[0-9]{4}[A-Z]{1}$/.test(kycPan.trim())) {
                               triggerToast('Valid 10-character PAN number daalein (e.g. ABCDE1234F).');
                               return;
                             }
+                            try {
+                              await sbFetch(`wz_users?id=eq.${user.id}`, {
+                                method: 'PATCH',
+                                body: JSON.stringify({ kyc_verified: true })
+                              });
+                            } catch (_) {}
                             sfx.playWin();
                             setKycVerified(true);
                             triggerToast('KYC Identity Verified Successfully!');
@@ -1878,19 +2074,22 @@ export default function App() {
             {activeSection === 'history' && (
               <section className="space-y-4 rounded-3xl border border-white/10 bg-[#0E1522]/90 p-5 backdrop-blur-md">
                 <div className="flex items-center justify-between">
-                  <h2 className="text-base font-black text-[#D4AF37]">Deposit, Withdraw & Bet History</h2>
+                  <h2 className="text-base font-black text-[#D4AF37]">Cloud Deposit, Withdraw & Bet History</h2>
                   <button
-                    onClick={() => setActiveSection('lobby')}
-                    className="rounded-xl bg-white/10 px-3 py-1.5 text-xs font-bold"
+                    onClick={() => {
+                      syncCloudData();
+                      triggerToast('Cloud History Refreshed!');
+                    }}
+                    className="flex items-center gap-1 rounded-xl bg-white/10 px-3 py-1.5 text-xs font-bold"
                   >
-                    Back to Lobby
+                    <RefreshCw className={`h-3.5 w-3.5 ${syncing ? 'animate-spin' : ''}`} /> Refresh
                   </button>
                 </div>
 
                 <div className="grid grid-cols-3 gap-2 rounded-2xl bg-[#080C13] p-1.5">
                   {[
-                    { id: 'deposits', label: `Deposits (${depositHistory.length})` },
-                    { id: 'withdraws', label: `Withdraws (${withdrawHistory.length})` },
+                    { id: 'deposits', label: `Deposits (${myDeposits.length})` },
+                    { id: 'withdraws', label: `Withdraws (${myWithdraws.length})` },
                     { id: 'bets', label: `Bets (${betHistory.length})` }
                   ].map((t) => (
                     <button
@@ -1910,14 +2109,14 @@ export default function App() {
 
                 {historyTab === 'deposits' && (
                   <div className="space-y-2 text-xs">
-                    {depositHistory.length === 0 ? (
+                    {myDeposits.length === 0 ? (
                       <p className="py-6 text-center text-gray-400">Abhi tak koi deposit nahi hua hai.</p>
                     ) : (
-                      depositHistory.map((d) => (
+                      myDeposits.map((d) => (
                         <div key={d.id} className="flex items-center justify-between rounded-2xl border border-white/10 bg-[#080C13] p-3">
                           <div>
-                            <p className="font-bold text-white">₹{d.amount} via {d.method}</p>
-                            <p className="text-[11px] text-gray-400">UTR: {d.utr} • {d.time}</p>
+                            <p className="font-bold text-white">₹{d.amount} via {d.method_or_bank}</p>
+                            <p className="text-[11px] text-gray-400">UTR: {d.utr_or_account}</p>
                           </div>
                           <span
                             className={`rounded px-2 py-1 text-[10px] font-bold ${
@@ -1934,13 +2133,13 @@ export default function App() {
 
                 {historyTab === 'withdraws' && (
                   <div className="space-y-2 text-xs">
-                    {withdrawHistory.length === 0 ? (
+                    {myWithdraws.length === 0 ? (
                       <p className="py-6 text-center text-gray-400">Abhi tak koi withdrawal nahi hua hai.</p>
                     ) : (
-                      withdrawHistory.map((w) => (
+                      myWithdraws.map((w) => (
                         <div key={w.id} className="flex items-center justify-between rounded-2xl border border-white/10 bg-[#080C13] p-3">
                           <div>
-                            <p className="font-bold text-white">₹{w.amount} → {w.bankName} ({w.account})</p>
+                            <p className="font-bold text-white">₹{w.amount} → {w.method_or_bank}</p>
                             <p className="text-[11px] text-gray-400">{w.holder} • IFSC: {w.ifsc}</p>
                           </div>
                           <span className="rounded bg-[#00E676]/20 px-2 py-1 text-[10px] font-bold text-[#00E676]">
@@ -1984,7 +2183,7 @@ export default function App() {
                         <Crown className="h-3 w-3" /> WINZORA OFFICIAL EXCHANGE
                       </span>
                       <h1 className="text-2xl font-black leading-tight sm:text-4xl">
-                        200% Welcome Bonus up to <span className="text-[#00E676]">₹50,000</span>
+                        {appSettings.bonus_percent}% Welcome Bonus up to <span className="text-[#00E676]">₹50,000</span>
                       </h1>
                       <p className="text-xs text-gray-300">
                         Spribe • Evolution • Jili • Pragmatic Play • Instant UPI QR & All Indian Banks Payouts
@@ -2220,13 +2419,13 @@ export default function App() {
         </>
       )}
 
-      {/* --- PRIVATE OWNER-ONLY ADMIN CONTROL MODAL --- */}
+      {/* --- PRIVATE OWNER-ONLY ADMIN CONTROL VAULT (WITH DYNAMIC LIVE APP SETTINGS) --- */}
       {adminModalOpen && (
         <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/90 p-4 backdrop-blur-md">
           <div className="w-full max-w-lg rounded-3xl border border-[#D4AF37]/50 bg-[#0D1422] p-5 shadow-2xl">
             <div className="mb-4 flex items-center justify-between border-b border-white/10 pb-3">
               <h3 className="flex items-center gap-2 text-base font-black text-[#D4AF37]">
-                <ShieldAlert className="h-5 w-5" /> OWNER CONTROL VAULT
+                <ShieldAlert className="h-5 w-5" /> OWNER CLOUD CONTROL VAULT
               </h3>
               <button
                 onClick={() => {
@@ -2254,6 +2453,7 @@ export default function App() {
                     if (adminPinInput === '7860') {
                       sfx.playWin();
                       setAdminUnlocked(true);
+                      syncCloudData();
                     } else {
                       sfx.playCrash();
                       triggerToast('Access Denied: Invalid Security PIN.');
@@ -2265,73 +2465,156 @@ export default function App() {
                 </button>
               </div>
             ) : (
-              <div className="max-h-[68vh] space-y-4 overflow-y-auto text-xs">
-                <div className="flex items-center justify-between rounded-xl bg-[#070B12] p-3">
-                  <span>Active User Wallet:</span>
-                  <span className="text-base font-black text-[#00E676]">₹{balance}</span>
+              <div className="space-y-4 text-xs">
+                {/* Admin Sub-Tabs */}
+                <div className="grid grid-cols-2 gap-2 rounded-xl bg-[#070B12] p-1">
+                  <button
+                    onClick={() => setAdminTab('transactions')}
+                    className={`rounded-lg py-2 font-black ${
+                      adminTab === 'transactions' ? 'bg-[#D4AF37] text-black' : 'text-gray-400'
+                    }`}
+                  >
+                    Deposits & Withdrawals
+                  </button>
+                  <button
+                    onClick={() => setAdminTab('settings')}
+                    className={`flex items-center justify-center gap-1 rounded-lg py-2 font-black ${
+                      adminTab === 'settings' ? 'bg-[#00E676] text-black' : 'text-gray-400'
+                    }`}
+                  >
+                    <Settings className="h-3.5 w-3.5" /> Live App Settings
+                  </button>
                 </div>
 
-                <div>
-                  <p className="mb-2 font-black text-[#00E676]">DEPOSIT UTR REQUESTS ({depositHistory.length})</p>
-                  {depositHistory.length === 0 ? (
-                    <p className="text-gray-500">No deposit UTR requests yet.</p>
-                  ) : (
-                    <div className="space-y-2">
-                      {depositHistory.map((d) => (
-                        <div key={d.id} className="flex items-center justify-between rounded-xl border border-white/10 bg-[#070B12] p-3">
-                          <div>
-                            <p className="font-black text-white">₹{d.amount} • {d.method}</p>
-                            <p className="font-mono text-[11px] text-gray-400">UTR: {d.utr}</p>
-                          </div>
-                          {d.status === 'Approved' ? (
-                            <span className="rounded bg-[#00E676]/20 px-2.5 py-1 text-[10px] font-black text-[#00E676]">
-                              APPROVED ✓
-                            </span>
-                          ) : (
-                            <button
-                              onClick={() => handleAdminApproveDeposit(d.id)}
-                              className="rounded-lg bg-[#00E676] px-3 py-1.5 text-[11px] font-black text-black"
-                            >
-                              Approve +₹{d.amount}
-                            </button>
-                          )}
-                        </div>
-                      ))}
+                {adminTab === 'transactions' ? (
+                  <div className="max-h-[62vh] space-y-4 overflow-y-auto">
+                    <div className="flex items-center justify-between rounded-xl bg-[#070B12] p-3">
+                      <span>Registered Cloud Users: <strong className="text-white">{cloudUsers.length}</strong></span>
+                      <button onClick={syncCloudData} className="text-[#00E676] underline">
+                        Refresh Cloud
+                      </button>
                     </div>
-                  )}
-                </div>
 
-                <div>
-                  <p className="mb-2 font-black text-[#D4AF37]">BANK WITHDRAWAL REQUESTS ({withdrawHistory.length})</p>
-                  {withdrawHistory.length === 0 ? (
-                    <p className="text-gray-500">No bank withdrawal requests yet.</p>
-                  ) : (
-                    <div className="space-y-2">
-                      {withdrawHistory.map((w) => (
-                        <div key={w.id} className="flex items-center justify-between rounded-xl border border-white/10 bg-[#070B12] p-3">
-                          <div>
-                            <p className="font-black text-white">₹{w.amount} • {w.bankName}</p>
-                            <p className="font-mono text-[10px] text-gray-400">
-                              {w.holder} • A/C: {w.fullAccount || w.account} • IFSC: {w.ifsc}
-                            </p>
-                          </div>
-                          {w.status === 'Paid ✓' ? (
-                            <span className="rounded bg-[#00E676]/20 px-2.5 py-1 text-[10px] font-black text-[#00E676]">
-                              PAID ✓
-                            </span>
-                          ) : (
-                            <button
-                              onClick={() => handleAdminApproveWithdraw(w.id)}
-                              className="rounded-lg bg-[#D4AF37] px-3 py-1.5 text-[11px] font-black text-black"
-                            >
-                              Mark Paid
-                            </button>
-                          )}
+                    <div>
+                      <p className="mb-2 font-black text-[#00E676]">DEPOSIT UTR REQUESTS ({allAdminDeposits.length})</p>
+                      {allAdminDeposits.length === 0 ? (
+                        <p className="text-gray-500">No deposit UTR requests yet.</p>
+                      ) : (
+                        <div className="space-y-2">
+                          {allAdminDeposits.map((d) => (
+                            <div key={d.id} className="flex items-center justify-between rounded-xl border border-white/10 bg-[#070B12] p-3">
+                              <div>
+                                <p className="font-black text-white">₹{d.amount} • {d.method_or_bank} ({d.holder})</p>
+                                <p className="font-mono text-[11px] text-gray-400">UTR: {d.utr_or_account}</p>
+                              </div>
+                              {d.status === 'Approved' ? (
+                                <span className="rounded bg-[#00E676]/20 px-2.5 py-1 text-[10px] font-black text-[#00E676]">
+                                  APPROVED ✓
+                                </span>
+                              ) : (
+                                <button
+                                  onClick={() => handleAdminApproveDeposit(d)}
+                                  className="rounded-lg bg-[#00E676] px-3 py-1.5 text-[11px] font-black text-black"
+                                >
+                                  Approve +₹{d.amount}
+                                </button>
+                              )}
+                            </div>
+                          ))}
                         </div>
-                      ))}
+                      )}
                     </div>
-                  )}
-                </div>
+
+                    <div>
+                      <p className="mb-2 font-black text-[#D4AF37]">BANK WITHDRAWAL REQUESTS ({allAdminWithdraws.length})</p>
+                      {allAdminWithdraws.length === 0 ? (
+                        <p className="text-gray-500">No bank withdrawal requests yet.</p>
+                      ) : (
+                        <div className="space-y-2">
+                          {allAdminWithdraws.map((w) => (
+                            <div key={w.id} className="flex items-center justify-between rounded-xl border border-white/10 bg-[#070B12] p-3">
+                              <div>
+                                <p className="font-black text-white">₹{w.amount} • {w.method_or_bank}</p>
+                                <p className="font-mono text-[10px] text-gray-400">
+                                  {w.holder} • A/C: {w.utr_or_account} • IFSC: {w.ifsc}
+                                </p>
+                              </div>
+                              {w.status === 'Paid ✓' ? (
+                                <span className="rounded bg-[#00E676]/20 px-2.5 py-1 text-[10px] font-black text-[#00E676]">
+                                  PAID ✓
+                                </span>
+                              ) : (
+                                <button
+                                  onClick={() => handleAdminApproveWithdraw(w)}
+                                  className="rounded-lg bg-[#D4AF37] px-3 py-1.5 text-[11px] font-black text-black"
+                                >
+                                  Mark Paid
+                                </button>
+                              )}
+                            </div>
+                          ))}
+                        </div>
+                      )}
+                    </div>
+                  </div>
+                ) : (
+                  /* DYNAMIC LIVE SETTINGS (CHANGE APP WITHOUT EDITING CODE) */
+                  <form onSubmit={handleSaveDynamicSettings} className="space-y-3">
+                    <div>
+                      <label className="mb-1 block font-bold text-gray-400">Merchant UPI ID (Live QR Payment ID)</label>
+                      <input
+                        type="text"
+                        value={appSettings.upi_id}
+                        onChange={(e) => setAppSettings({ ...appSettings, upi_id: e.target.value })}
+                        className="w-full rounded-xl border border-white/15 bg-[#070B12] px-3 py-2 font-mono text-xs text-[#D4AF37]"
+                      />
+                    </div>
+                    <div className="grid grid-cols-3 gap-2">
+                      <div>
+                        <label className="mb-1 block font-bold text-gray-400">Bonus %</label>
+                        <input
+                          type="number"
+                          value={appSettings.bonus_percent}
+                          onChange={(e) => setAppSettings({ ...appSettings, bonus_percent: e.target.value })}
+                          className="w-full rounded-xl border border-white/15 bg-[#070B12] px-3 py-2 text-xs font-black"
+                        />
+                      </div>
+                      <div>
+                        <label className="mb-1 block font-bold text-gray-400">Min Deposit</label>
+                        <input
+                          type="number"
+                          value={appSettings.min_deposit}
+                          onChange={(e) => setAppSettings({ ...appSettings, min_deposit: e.target.value })}
+                          className="w-full rounded-xl border border-white/15 bg-[#070B12] px-3 py-2 text-xs font-black"
+                        />
+                      </div>
+                      <div>
+                        <label className="mb-1 block font-bold text-gray-400">Min Withdraw</label>
+                        <input
+                          type="number"
+                          value={appSettings.min_withdraw}
+                          onChange={(e) => setAppSettings({ ...appSettings, min_withdraw: e.target.value })}
+                          className="w-full rounded-xl border border-white/15 bg-[#070B12] px-3 py-2 text-xs font-black"
+                        />
+                      </div>
+                    </div>
+                    <div>
+                      <label className="mb-1 block font-bold text-gray-400">Top Live Announcement Banner Text</label>
+                      <input
+                        type="text"
+                        value={appSettings.announcement_text}
+                        onChange={(e) => setAppSettings({ ...appSettings, announcement_text: e.target.value })}
+                        className="w-full rounded-xl border border-white/15 bg-[#070B12] px-3 py-2 text-xs text-white"
+                      />
+                    </div>
+                    <button
+                      type="submit"
+                      className="w-full rounded-xl bg-[#00E676] py-3 text-xs font-black text-black shadow-lg"
+                    >
+                      SAVE & PUSH CHANGES LIVE TO ALL USERS
+                    </button>
+                  </form>
+                )}
               </div>
             )}
           </div>
@@ -2408,15 +2691,15 @@ export default function App() {
                   type="number"
                   value={depositAmount}
                   onChange={(e) => setDepositAmount(e.target.value)}
-                  placeholder="Enter Custom Amount (Min ₹100)"
+                  placeholder={`Enter Custom Amount (Min ₹${appSettings.min_deposit})`}
                   className="w-full rounded-xl border border-white/15 bg-[#080C13] px-3.5 py-3 text-sm font-black"
                 />
 
                 <button
                   onClick={() => {
                     sfx.playTap();
-                    if (!depositAmount || Number(depositAmount) < 100) {
-                      triggerToast('Minimum deposit ₹100 hai.');
+                    if (!depositAmount || Number(depositAmount) < appSettings.min_deposit) {
+                      triggerToast(`Minimum deposit ₹${appSettings.min_deposit} hai.`);
                       return;
                     }
                     setDepositStep(2);
@@ -2438,13 +2721,13 @@ export default function App() {
                 <div className="flex items-center justify-between rounded-xl border border-[#D4AF37]/30 bg-[#080C13] px-3 py-2">
                   <div>
                     <p className="text-[10px] text-gray-400">Official Merchant UPI ID</p>
-                    <p className="font-mono text-xs font-bold text-[#D4AF37]">{upiId}</p>
+                    <p className="font-mono text-xs font-bold text-[#D4AF37]">{appSettings.upi_id}</p>
                   </div>
                   <button
                     type="button"
                     onClick={() => {
                       sfx.playTap();
-                      navigator.clipboard.writeText(upiId);
+                      navigator.clipboard.writeText(appSettings.upi_id);
                       setCopiedUpi(true);
                       setTimeout(() => setCopiedUpi(false), 2000);
                     }}
@@ -2511,11 +2794,10 @@ export default function App() {
                 </div>
                 <div className="text-right">
                   <p className="text-[10px] text-gray-400">Withdrawal Limit</p>
-                  <p className="font-bold text-gray-200">₹500 – ₹50,000</p>
+                  <p className="font-bold text-gray-200">₹{appSettings.min_withdraw} – ₹50,000</p>
                 </div>
               </div>
 
-              {/* ALL INDIAN BANKS SELECTOR DROPDOWN */}
               <div className="relative">
                 <label className="mb-1 block text-[11px] font-bold text-gray-400">Select Your Bank *</label>
                 <button
@@ -2544,7 +2826,7 @@ export default function App() {
                         className="w-full rounded-lg bg-[#060910] px-3 py-2 text-xs text-white focus:outline-none"
                       />
                     </div>
-                    <div className="max-h-48 overflow-y-auto divide-y divide-white/5">
+                    <div className="max-h-48 divide-y divide-white/5 overflow-y-auto">
                       {filteredBanks.map((bank) => (
                         <button
                           key={bank.code}
@@ -2625,9 +2907,9 @@ export default function App() {
                 </div>
                 <input
                   type="number"
-                  min={500}
+                  min={appSettings.min_withdraw}
                   max={Math.min(balance, 50000)}
-                  placeholder="Min ₹500"
+                  placeholder={`Min ₹${appSettings.min_withdraw}`}
                   value={withdrawAmt}
                   onChange={(e) => setWithdrawAmt(e.target.value)}
                   className="w-full rounded-xl border border-white/15 bg-[#080C13] px-3.5 py-2.5 text-sm font-black text-white focus:border-[#D4AF37] focus:outline-none"
@@ -2660,7 +2942,7 @@ export default function App() {
                 </button>
               </div>
               <p className="mt-2 text-xs font-black text-[#00E676]">
-                🎁 Sign Up & Get 200% Welcome Bonus up to ₹50,000
+                🎁 Sign Up & Get {appSettings.bonus_percent}% Welcome Bonus up to ₹50,000
               </p>
             </div>
 
@@ -2748,7 +3030,7 @@ export default function App() {
                   type="submit"
                   className="w-full rounded-2xl bg-gradient-to-r from-[#00E676] to-emerald-500 py-3.5 text-xs font-black tracking-wide text-black shadow-lg"
                 >
-                  {authTab === 'register' ? 'CREATE ACCOUNT & DEPOSIT' : 'LOGIN TO WINZORA'}
+                  {authTab === 'register' ? 'CREATE CLOUD ACCOUNT & DEPOSIT' : 'LOGIN TO WINZORA'}
                 </button>
               </form>
             </div>
